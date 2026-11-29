@@ -27,6 +27,30 @@ function queueGtag(..._args: unknown[]) {
   window.dataLayer.push(arguments);
 }
 
+// First-party log of the tap (no cookie, no consent-dependent tag): see /api/call-tap.
+// The ad click id is the one in the address of the page the visitor arrived on; it is
+// kept in memory only, so it is lost on a full reload.
+let adClickId: string | null = null;
+
+function adClickIdFrom(search: string): string | null {
+  const params = new URLSearchParams(search);
+  return params.get('gclid') || params.get('gbraid') || params.get('wbraid');
+}
+
+function logTap(kind: 'tel' | 'whatsapp', link: Element) {
+  try {
+    const body = JSON.stringify({
+      kind,
+      id: adClickId || undefined,
+      path: window.location.pathname,
+      cta: link.getAttribute('data-cta') || undefined,
+    });
+    navigator.sendBeacon?.('/api/call-tap', new Blob([body], { type: 'application/json' }));
+  } catch {
+    // Fail-silent
+  }
+}
+
 function sendEvent(...args: unknown[]) {
   if (typeof window.gtag === 'function') {
     window.gtag(...args);
@@ -37,6 +61,7 @@ function sendEvent(...args: unknown[]) {
 
 export default function CallClickTracker() {
   useEffect(() => {
+    adClickId = adClickIdFrom(window.location.search) || adClickId;
     try {
       if (hasAdClickParam(window.location.search)) {
         window.sessionStorage.setItem('ads_click', '1');
@@ -70,6 +95,7 @@ export default function CallClickTracker() {
         const telLink = target.closest('a[href^="tel:"]');
         if (telLink) {
           if (isDuplicate('tel')) return;
+          logTap('tel', telLink);
           sendEvent('event', 'call_click', {
             page_path: window.location.pathname,
             link_location: telLink.getAttribute('data-cta') || undefined,
@@ -88,6 +114,7 @@ export default function CallClickTracker() {
         );
         if (waLink) {
           if (isDuplicate('whatsapp')) return;
+          logTap('whatsapp', waLink);
           sendEvent('event', 'whatsapp_click', {
             page_path: window.location.pathname,
             link_location: waLink.getAttribute('data-cta') || undefined,

@@ -304,3 +304,27 @@ export function ipExclusionPlan(
   }
   return plan;
 }
+
+// ---- Call taps ----------------------------------------------------------------------
+// A tap on a phone or WhatsApp link, sent by the page to /api/call-tap. Logged next to the
+// ad clicks, so the share of ad visits that try to call is known without cookies. A tap is
+// not a connected or answered call.
+
+export type CallTap = {
+  kind: 'tel' | 'whatsapp';
+  click_id: string | null;
+  page_path: string | null;
+  cta: string | null;
+};
+
+export function normalizeCallTap(body: unknown): CallTap | null {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+  const { kind, id, path, cta } = body as Record<string, unknown>;
+  if (kind !== 'tel' && kind !== 'whatsapp') return null;
+  return {
+    kind,
+    click_id: isClickId(id) ? id : null,
+    page_path: typeof path === 'string' && /^\/[A-Za-z0-9\-_/]{0,200}$/.test(path) ? path : null,
+    cta: typeof cta === 'string' && /^[a-z0-9-]{1,40}$/.test(cta) ? cta : null,
+  };
+}
