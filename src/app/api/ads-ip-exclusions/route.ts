@@ -16,11 +16,13 @@ const MAX_LOOKUPS = 25;
 // kept outside the repository; ADS_REPORT_KEY works here too.
 const EXCLUSIONS_KEY_SHA256 = 'cb925cfc26299d3d60e216a614132d84414f0601d26650ec44b7ff88e1555400';
 
-// Network owner from the public registry. A failed lookup yields 'unknown', which the
-// plan skips, so an address is excluded only when it is known to be a fixed line.
+// Network owner from the RIPE registry, which covers Europe (rdap.org, the cross-registry
+// redirector, answers 403 to server-side requests). A failed lookup or an address outside
+// RIPE yields 'unknown', which the plan skips, so an address is excluded only when it is
+// known to be a fixed line.
 async function lookupNetwork(ip: string): Promise<{ kind: NetworkKind; network: string | null }> {
   try {
-    const response = await fetch(`https://rdap.org/ip/${ip}`, {
+    const response = await fetch(`https://rdap.db.ripe.net/ip/${ip}`, {
       headers: { Accept: 'application/rdap+json' },
       signal: AbortSignal.timeout(6000),
       next: { revalidate: 86_400 },
