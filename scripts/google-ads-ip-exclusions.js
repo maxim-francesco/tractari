@@ -13,6 +13,7 @@
  */
 
 const ENDPOINT = 'https://www.tractarimasinisibiu.ro/api/ads-ip-exclusions';
+// Valoarea ADS_EXCLUSIONS_KEY din .env.local (deschide doar lista de excluderi).
 const KEY = 'PUNE_AICI_CHEIA_ADS_REPORT_KEY';
 const CAMPAIGN_ID = '24336063344';
 // Adresa care primește un e-mail la fiecare modificare; gol = fără e-mail.

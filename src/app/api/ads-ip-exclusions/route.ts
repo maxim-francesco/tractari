@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
-import { isAuthorized, unauthorized } from '@/lib/report-auth';
+import { isAuthorized, isAuthorizedByHash, unauthorized } from '@/lib/report-auth';
 import { ipExclusionPlan, networkKind, watchedIps, type ClickRow, type NetworkKind } from '@/lib/ads-report';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +12,9 @@ const HOME_COUNTRY = 'RO';
 const LOOKBACK_DAYS = 45;
 const ACTIVE_DAYS = 14;
 const MAX_LOOKUPS = 25;
+// SHA-256 of the key the Google Ads script sends. The key opens this endpoint only and is
+// kept outside the repository; ADS_REPORT_KEY works here too.
+const EXCLUSIONS_KEY_SHA256 = 'cb925cfc26299d3d60e216a614132d84414f0601d26650ec44b7ff88e1555400';
 
 // Network owner from the public registry. A failed lookup yields 'unknown', which the
 // plan skips, so an address is excluded only when it is known to be a fixed line.
@@ -34,7 +37,9 @@ async function lookupNetwork(ip: string): Promise<{ kind: NetworkKind; network: 
 
 export async function GET(request: NextRequest) {
   const reportKey = process.env.ADS_REPORT_KEY;
-  if (!reportKey || !isAuthorized(request, reportKey)) return unauthorized();
+  const allowed = isAuthorizedByHash(request, EXCLUSIONS_KEY_SHA256)
+    || (Boolean(reportKey) && isAuthorized(request, reportKey as string));
+  if (!allowed) return unauthorized();
 
   const dbUrl = process.env.DATABASE_URL;
   if (!dbUrl) return NextResponse.json({ error: 'no database configured' }, { status: 503 });

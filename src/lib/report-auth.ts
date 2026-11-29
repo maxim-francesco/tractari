@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { timingSafeEqual } from 'node:crypto';
+import { matchesKeyHash } from '@/lib/key-hash';
 
 // Shared by the ads report endpoints, all protected by ADS_REPORT_KEY.
 // Accepted credentials: `?key=`, `Authorization: Bearer <key>`, `X-API-Key: <key>`, or
@@ -35,4 +36,9 @@ function providedKey(request: NextRequest): string | null {
 export function isAuthorized(request: NextRequest, reportKey: string): boolean {
   const key = providedKey(request);
   return Boolean(key) && safeEqual(key as string, reportKey);
+}
+
+// For an endpoint with its own key, of which only the SHA-256 is stored in the source.
+export function isAuthorizedByHash(request: NextRequest, keySha256Hex: string): boolean {
+  return matchesKeyHash(providedKey(request), keySha256Hex);
 }
