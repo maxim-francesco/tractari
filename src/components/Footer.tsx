@@ -39,6 +39,7 @@ export default function Footer() {
             <h2 className="font-black text-white uppercase tracking-widest text-sm mb-8">Servicii</h2>
             <ul className="space-y-4 font-bold uppercase tracking-wider text-xs text-muted-foreground">
               <li><Link href="/tractari-auto-sibiu" className="hover:text-primary transition-colors">Tractări auto Sibiu</Link></li>
+              <li><Link href="/tractari-autostrada-a1" className="hover:text-primary transition-colors">Tractări Autostrada A1</Link></li>
               <li><Link href="/asistenta-rutiera-sibiu" className="hover:text-primary transition-colors">Asistență rutieră Sibiu</Link></li>
               <li><Link href="/depanare-auto-sibiu" className="hover:text-primary transition-colors">Depanare auto Sibiu</Link></li>
               <li><Link href="/transport-auto-sibiu" className="hover:text-primary transition-colors">Transport auto pe platformă</Link></li>

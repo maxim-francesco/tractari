@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
 import QuickFacts from '@/components/QuickFacts';
+import PlatformPhotos from '@/components/PlatformPhotos';
 import { Button } from '@/components/ui/button';
 import { Phone, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
@@ -114,6 +115,8 @@ export default function TractariAutoPage() {
         </div>
       </section>
 
+      <PlatformPhotos />
+
       <section className="py-20 border-b border-border">
         <div className="max-w-4xl mx-auto px-4 space-y-14 text-muted-foreground text-lg leading-relaxed">
           <div>
@@ -133,7 +136,8 @@ export default function TractariAutoPage() {
               încarcă pe platformă și se duce la service sau la adresa indicată de dumneavoastră.
             </p>
             <p className="mt-4">
-              Mai multe detalii: <Link href="/blog/ce-faci-cand-ramai-in-pana-pe-autostrada" className="text-primary font-bold">ce faci când rămâi în pană pe A1</Link>.
+              Pagina dedicată: <Link href="/tractari-autostrada-a1" className="text-primary font-bold">tractări auto pe Autostrada A1</Link>. Sfaturi de siguranță:{' '}
+              <Link href="/blog/ce-faci-cand-ramai-in-pana-pe-autostrada" className="text-primary font-bold">ce faci când rămâi în pană pe A1</Link>.
             </p>
           </div>
           <div>

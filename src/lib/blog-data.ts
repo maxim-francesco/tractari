@@ -94,10 +94,10 @@ export const blogPosts: BlogPost[] = [
     seoTitle: `Cât Costă o Tractare Auto în Sibiu? Preț Tractare pe Km`,
     title: `Cât Costă o Tractare Auto în Sibiu? De Ce Depinde Prețul`,
     date: `2026-02-19`,
-    updated: `2026-11-13`,
+    updated: `2026-11-29`,
     keywords: [`preț tractare Sibiu`, `tarif tractare auto Sibiu`],
-    excerpt: `Tractări auto Sibiu, preț: ce influențează costul, cum se calculează prețul tractării pe km și ce să întrebați înainte de plecarea platformei.`,
-    summary: `Prețul unei tractări în Sibiu depinde de distanță, de tipul și starea vehiculului și de locul preluării. În afara orașului se calculează de obicei pe kilometru. Cereți prețul total la telefon, înainte să plece platforma.`,
+    excerpt: `Tractări auto Sibiu, preț: de la 150 lei. Ce influențează costul, cum se calculează prețul pe km și ce să întrebați înainte de plecarea platformei.`,
+    summary: `La noi, o tractare în Sibiu pornește de la 150 lei. Prețul depinde de distanță, de tipul și starea vehiculului și de locul preluării. În afara orașului se calculează de obicei pe kilometru. Cereți prețul total la telefon, înainte să plece platforma.`,
     content: [
       `Când aveți nevoie de o platformă auto, una dintre primele întrebări este: „Cât mă va costa?”. Un preț corect se poate spune doar după ce se știu câteva detalii despre situația dumneavoastră.`,
       { h2: `De ce depinde prețul unei tractări` },
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
       { h2: `Tractarea este decontată de asigurare?` },
       `Depinde de polița dumneavoastră. Unele polițe CASCO și unele pachete de asistență rutieră atașate asigurării includ tractarea, în anumite limite. După un accident în care nu sunteți vinovat, întrebați asigurătorul RCA al vinovatului dacă și în ce condiții decontează tractarea. Păstrați bonul sau factura și întrebați ce acte sunt necesare.`,
       { h2: `Cum aflați prețul la noi` },
-      `La noi, prețul vi-l spunem la telefon, înainte de plecarea platformei, după ce ne spuneți locația, destinația și ce vehicul aveți. Tractăm autoturisme și dube în Sibiu, în județ, pe A1 și pe Valea Oltului. Sunați la +40 742 916 370.`,
+      `La noi, prețul pornește de la 150 lei și depinde de distanță, de tipul mașinii și de cât de greu se încarcă. Prețul exact vi-l spunem la telefon, înainte de plecarea platformei, după ce ne spuneți locația, destinația și ce vehicul aveți. Tractăm autoturisme și dube în Sibiu, în județ, pe A1 și pe Valea Oltului. Sunați la +40 742 916 370.`,
     ],
   },
   {

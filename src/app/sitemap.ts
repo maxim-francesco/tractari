@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '/',
     '/tractari-auto-sibiu',
+    '/tractari-autostrada-a1',
     '/transport-auto-sibiu',
     '/depanare-auto-sibiu',
     '/asistenta-rutiera-sibiu',

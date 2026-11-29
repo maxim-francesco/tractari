@@ -11,6 +11,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_PAGES: Record<string, { kicker: string; title: string }> = {
   home: { kicker: 'Non-stop · Sibiu și Autostrada A1', title: 'Tractări auto Sibiu' },
   'tractari-auto-sibiu': { kicker: 'Platformă auto · Autostrada A1', title: 'Tractări auto Sibiu cu platformă' },
+  'tractari-autostrada-a1': { kicker: 'Non-stop · Platformă auto', title: 'Tractări pe Autostrada A1, zona Sibiu' },
   'asistenta-rutiera-sibiu': { kicker: 'Non-stop · Sibiu și A1', title: 'Asistență rutieră Sibiu' },
   'depanare-auto-sibiu': { kicker: 'Baterie · Roată · Alimentare greșită', title: 'Depanare auto Sibiu' },
   'transport-auto-sibiu': { kicker: 'Programat · Service · RAR', title: 'Transport auto pe platformă din Sibiu' },

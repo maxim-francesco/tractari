@@ -36,6 +36,7 @@ export const ARRIVAL_ANSWER = `De obicei ajungem în ${ARRIVAL_MINUTES} de minut
 // Service pages; each one declares a Service entity with the @id `<url>#service`.
 export const SERVICE_PATHS = [
   '/tractari-auto-sibiu',
+  '/tractari-autostrada-a1',
   '/asistenta-rutiera-sibiu',
   '/depanare-auto-sibiu',
   '/transport-auto-sibiu',

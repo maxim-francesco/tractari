@@ -10,6 +10,7 @@ import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
 import { MapPin, Shield, HelpCircle, Truck } from 'lucide-react';
 import QuickFacts from '@/components/QuickFacts';
+import PlatformPhotos from '@/components/PlatformPhotos';
 import {
   AREA_SERVED, ARRIVAL_ANSWER, CUI, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PRICE_ANSWER, faqJsonLd, pageMetadata,
 } from '@/lib/site';
@@ -69,6 +70,7 @@ export default function Home() {
         <QuickFacts />
         <TrustSignals />
         <Services />
+        <PlatformPhotos />
         
         <section id="coverage" className="py-32 bg-secondary/5" aria-labelledby="coverage-title">
           <div className="max-w-7xl mx-auto px-4">

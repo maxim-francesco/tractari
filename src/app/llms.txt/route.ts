@@ -12,6 +12,7 @@ export const dynamic = 'force-static';
 
 const PAGES = [
   { path: '/tractari-auto-sibiu', name: 'Tractări auto Sibiu', note: 'tractare pe platformă în Sibiu, împrejurimi și pe Autostrada A1; cum decurge, zone, de ce depinde prețul' },
+  { path: '/tractari-autostrada-a1', name: 'Tractări pe Autostrada A1', note: 'tractare pe platformă pe A1 în zona Sibiu; ce faceți până ajunge platforma, timp de sosire, preț' },
   { path: '/asistenta-rutiera-sibiu', name: 'Asistență rutieră Sibiu', note: 'tractare, baterie descărcată, pană de cauciuc, alimentare greșită; ce faceți până ajunge ajutorul' },
   { path: '/depanare-auto-sibiu', name: 'Depanare auto Sibiu', note: 'situații care se pot rezolva la fața locului și când e nevoie de tractare' },
   { path: '/transport-auto-sibiu', name: 'Transport auto pe platformă', note: 'transport programat din Sibiu: la service, la RAR, mașini cumpărate din alt oraș' },

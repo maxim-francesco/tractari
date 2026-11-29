@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 const links = [
   { href: '/tractari-auto-sibiu', label: 'Tractări auto Sibiu cu platformă' },
   { href: '/asistenta-rutiera-sibiu', label: 'Asistență rutieră Sibiu non-stop' },
+  { href: '/tractari-autostrada-a1', label: 'Tractări Autostrada A1' },
   { href: '/depanare-auto-sibiu', label: 'Depanare auto Sibiu' },
   { href: '/transport-auto-sibiu', label: 'Transport auto pe platformă' },
   { href: '/intrebari-frecvente', label: 'Întrebări frecvente' },
