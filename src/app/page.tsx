@@ -9,12 +9,15 @@ import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
 import { MapPin, Shield, HelpCircle, Truck } from 'lucide-react';
-import { AREA_SERVED, CUI, JsonLd, LEGAL_NAME, PHONE_DISPLAY, faqJsonLd, pageMetadata } from '@/lib/site';
+import QuickFacts from '@/components/QuickFacts';
+import {
+  AREA_SERVED, ARRIVAL_ANSWER, CUI, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PRICE_ANSWER, faqJsonLd, pageMetadata,
+} from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
   title: 'Tractări Auto Sibiu Non-Stop | Platformă Auto și Asistență',
-  description: `Tractări auto Sibiu non-stop: platformă auto, asistență rutieră și tractări pe Autostrada A1. Prețul vi-l spunem la telefon. Sunați: 0742 916 370`,
+  description: `Tractări auto Sibiu non-stop pe platformă, și pe Autostrada A1. De la 150 lei, sosire de obicei în 20–30 de minute. Sunați: 0742 916 370`,
 });
 
 const locations = ['Sibiu', 'Autostrada A1', ...AREA_SERVED.filter((loc) => loc !== 'Sibiu')];
@@ -24,11 +27,11 @@ const locations = ['Sibiu', 'Autostrada A1', ...AREA_SERVED.filter((loc) => loc 
 const faqItems = [
   {
     q: "Cât costă o tractare auto în Sibiu?",
-    a: `Prețul depinde de distanță, tipul și starea vehiculului și locul preluării. Sunați la ${PHONE_DISPLAY}, descrieți situația, iar prețul vi-l comunicăm înainte de plecarea platformei.`
+    a: PRICE_ANSWER
   },
   {
     q: "În cât timp ajungeți la locul incidentului?",
-    a: "Timpul depinde de locul în care vă aflați, de trafic și de intervențiile în curs. Când sunați, vă spunem un timp estimat de sosire pentru locația dumneavoastră."
+    a: ARRIVAL_ANSWER
   },
   {
     q: "Oferiți servicii de tractare 24/7, inclusiv în weekend și sărbători?",
@@ -63,6 +66,7 @@ export default function Home() {
       <Navigation />
       <main role="main">
         <Hero />
+        <QuickFacts />
         <TrustSignals />
         <Services />
         

@@ -21,6 +21,15 @@ export const LEGAL_NAME = 'PISALTU MIHAI-ILIE P.F.A.';
 export const CUI = '53773945';
 export const REG_COM = 'F02/600/570007';
 
+// Confirmed by the operator on 29.11.2026: the platform leaves from Rășinari, the price
+// starts at 150 lei, the usual arrival time in Sibiu and up to the A1 is 20–30 minutes.
+export const BASE_LOCALITY = 'Rășinari';
+export const PRICE_FROM_RON = 150;
+export const ARRIVAL_MINUTES = '20–30';
+export const AREA_SUMMARY = 'Sibiu și județul Sibiu, Autostrada A1, Valea Oltului (DN7)';
+export const PRICE_ANSWER = `Prețul pornește de la ${PRICE_FROM_RON} lei și depinde de distanță, de tipul mașinii și de cât de greu se încarcă. Sunați la ${PHONE_DISPLAY}, spuneți-ne locația și destinația, iar prețul exact vi-l comunicăm înainte de plecarea platformei.`;
+export const ARRIVAL_ANSWER = `De obicei ajungem în ${ARRIVAL_MINUTES} de minute în Sibiu și până la Autostrada A1; platforma pleacă din ${BASE_LOCALITY}. În afara acestei zone, timpul depinde de distanță și de trafic. Când sunați, vă spunem timpul estimat pentru locația dumneavoastră.`;
+
 // Service pages; each one declares a Service entity with the @id `<url>#service`.
 export const SERVICE_PATHS = [
   '/tractari-auto-sibiu',

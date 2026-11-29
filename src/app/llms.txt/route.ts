@@ -1,7 +1,8 @@
 import { blogPosts } from '@/lib/blog-data';
 import { FAQ_ITEMS } from '@/lib/faq';
 import {
-  AREA_SERVED, CUI, GOOGLE_MAPS_URL, LEGAL_NAME, PHONE_DISPLAY, REG_COM, SITE_NAME, WHATSAPP_URL, absoluteUrl,
+  AREA_SERVED, ARRIVAL_MINUTES, BASE_LOCALITY, CUI, GOOGLE_MAPS_URL, LEGAL_NAME, PHONE_DISPLAY, PRICE_FROM_RON, REG_COM,
+  SITE_NAME, WHATSAPP_URL, absoluteUrl,
 } from '@/lib/site';
 
 // llms.txt (llmstxt.org): a plain summary for AI tools. Built from the same data as the
@@ -22,9 +23,12 @@ export function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> Tractări auto, platformă auto și asistență rutieră în Sibiu, în tot județul, pe Autostrada A1 în zona Sibiu și pe Valea Oltului (DN7) până la Râmnicu Vâlcea. Doar autoturisme și dube. Apeluri preluate non-stop la ${PHONE_DISPLAY}. Prețul și timpul estimat de sosire se comunică la telefon, înainte de plecarea platformei.`,
+    `> Tractări auto, platformă auto și asistență rutieră în Sibiu, în tot județul, pe Autostrada A1 în zona Sibiu și pe Valea Oltului (DN7) până la Râmnicu Vâlcea. Doar autoturisme și dube. Apeluri preluate non-stop la ${PHONE_DISPLAY}. Preț de la ${PRICE_FROM_RON} lei; de obicei ajungem în ${ARRIVAL_MINUTES} de minute în Sibiu și până la Autostrada A1. Prețul exact și timpul estimat se comunică la telefon, înainte de plecarea platformei.`,
     '',
     `- Telefon: ${PHONE_DISPLAY} (non-stop)`,
+    `- Preț: de la ${PRICE_FROM_RON} lei, în funcție de distanță, de tipul mașinii și de dificultatea încărcării`,
+    `- Timp de sosire: de obicei ${ARRIVAL_MINUTES} de minute în Sibiu și până la Autostrada A1`,
+    `- Punct de plecare: ${BASE_LOCALITY}, județul Sibiu`,
     `- WhatsApp: ${WHATSAPP_URL}`,
     `- Zone deservite: ${AREA_SERVED.join(', ')}, Autostrada A1 (zona Sibiu), Valea Oltului (DN7). Alte localități: la cerere, confirmate telefonic.`,
     `- Profil Google Maps: ${GOOGLE_MAPS_URL}`,

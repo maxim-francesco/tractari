@@ -6,8 +6,8 @@ import ConsentBanner from '@/components/ConsentBanner';
 import ForwardingNumber from '@/components/ForwardingNumber';
 import RepeatClickNotice from '@/components/RepeatClickNotice';
 import {
-  AREA_SERVED, BUSINESS_ID, CONSENT_COOKIE, CUI, GOOGLE_MAPS_URL, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PHONE_E164,
-  SERVICE_PATHS, SITE_HOST, SITE_NAME, SITE_URL, WEBSITE_ID, absoluteUrl, ogImageUrl,
+  AREA_SERVED, BASE_LOCALITY, BUSINESS_ID, CONSENT_COOKIE, CUI, GOOGLE_MAPS_URL, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PHONE_E164,
+  PRICE_FROM_RON, SERVICE_PATHS, SITE_HOST, SITE_NAME, SITE_URL, WEBSITE_ID, absoluteUrl, ogImageUrl,
 } from '@/lib/site';
 
 const GA_MEASUREMENT_ID = 'G-XYEP1TJYMQ';
@@ -33,7 +33,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Tractări Auto Sibiu Non-Stop | Platformă Auto și Asistență',
-  description: 'Tractări auto Sibiu non-stop: platformă auto, asistență rutieră și tractări pe Autostrada A1. Prețul vi-l spunem la telefon. Sunați: 0742 916 370',
+  description: 'Tractări auto Sibiu non-stop pe platformă, și pe Autostrada A1. De la 150 lei, sosire de obicei în 20–30 de minute. Sunați: 0742 916 370',
   robots: {
     index: true,
     follow: true,
@@ -100,8 +100,8 @@ if (location.hostname === '${SITE_HOST}') {
 }
 `;
 
-// TODO(confirmare operator): adresa publică (dacă primește clienți), programul real
-// și localitățile deservite efectiv. Sediul legal din politici este în Rășinari.
+// Operatorul a confirmat pe 29.11.2026 punctul de plecare (Rășinari), prețul de pornire
+// și timpul obișnuit de sosire. TODO(confirmare operator): strada, dacă vrea să o afișeze.
 const siteGraph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -118,10 +118,12 @@ const siteGraph = {
       logo: absoluteUrl('/icon'),
       image: ogImageUrl('/'),
       telephone: PHONE_E164,
+      priceRange: `de la ${PRICE_FROM_RON} lei`,
       hasMap: GOOGLE_MAPS_URL,
       sameAs: [GOOGLE_MAPS_URL],
       address: {
         '@type': 'PostalAddress',
+        addressLocality: BASE_LOCALITY,
         addressRegion: 'Sibiu',
         addressCountry: 'RO',
       },

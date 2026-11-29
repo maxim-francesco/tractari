@@ -24,7 +24,7 @@ export default function Hero() {
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl leading-relaxed font-medium">
-            Tractări Sibiu non-stop: platformă auto pentru autoturisme și dube, în tot județul, pe A1 și pe Valea Oltului. La telefon îți spunem prețul și timpul estimat de sosire, înainte de plecare.
+            Tractări Sibiu non-stop: platformă auto pentru autoturisme și dube, în tot județul, pe A1 și pe Valea Oltului. De obicei ajungem în 20–30 de minute în Sibiu și până la A1. Prețul pornește de la 150 lei și ți-l spunem exact la telefon, înainte de plecare.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 mb-16">

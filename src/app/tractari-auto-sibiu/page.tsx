@@ -3,11 +3,13 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
+import QuickFacts from '@/components/QuickFacts';
 import { Button } from '@/components/ui/button';
 import { Phone, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import {
-  JsonLd, PHONE_DISPLAY, PHONE_HREF, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd,
+  ARRIVAL_ANSWER, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON, breadcrumbJsonLd, faqJsonLd,
+  pageMetadata, serviceJsonLd,
 } from '@/lib/site';
 
 const PATH = '/tractari-auto-sibiu';
@@ -15,7 +17,7 @@ const PATH = '/tractari-auto-sibiu';
 export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: 'Tractări Sibiu, Platformă Auto Sibiu | Autostrada A1',
-  description: `Tractări Sibiu non-stop cu platformă auto pentru autoturisme și dube, în Sibiu, pe Autostrada A1 și pe Valea Oltului. Prețul îl aflați înainte de plecare.`,
+  description: `Tractări Sibiu non-stop cu platformă auto, în Sibiu, pe Autostrada A1 și pe Valea Oltului. De la 150 lei, sosire de obicei în 20–30 de minute.`,
 });
 
 // Vehicule: doar autoturisme și dube (confirmat 28.10.2026).
@@ -23,11 +25,11 @@ export const metadata: Metadata = pageMetadata({
 const faqItems = [
   {
     q: "Cât costă o tractare auto în Sibiu?",
-    a: "Prețul depinde de distanță, de tipul și starea vehiculului și de locul preluării. Vi-l comunicăm la telefon, înainte să plece platforma, după ce ne spuneți locația și destinația."
+    a: PRICE_ANSWER
   },
   {
     q: "În cât timp ajunge platforma la mine?",
-    a: "Depinde de locația dumneavoastră, de trafic și de intervențiile în curs. La telefon vă spunem un timp estimat de sosire."
+    a: ARRIVAL_ANSWER
   },
   {
     q: "Ce vehicule tractați?",
@@ -69,6 +71,8 @@ export default function TractariAutoPage() {
           </div>
         </div>
       </section>
+
+      <QuickFacts />
 
       <section className="py-20 border-y border-border">
         <div className="max-w-7xl mx-auto px-4">
@@ -143,7 +147,7 @@ export default function TractariAutoPage() {
           <div>
             <h2 className="text-3xl font-bold mb-5 text-white uppercase font-headline">Cât costă o tractare auto în Sibiu</h2>
             <p>
-              Prețul depinde de distanța până la destinație, de tipul și starea vehiculului și de locul preluării. Vi-l spunem la telefon, înainte să plece
+              Prețul pornește de la {PRICE_FROM_RON} lei și depinde de distanța până la destinație, de tipul și starea vehiculului și de locul preluării. Vi-l spunem la telefon, înainte să plece
               platforma, ca să știți de la început cât plătiți. Vedeți și <Link href="/blog/cat-costa-o-tractare-auto-in-sibiu" className="text-primary font-bold">de ce depinde prețul unei tractări</Link>.
             </p>
           </div>

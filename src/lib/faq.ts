@@ -1,13 +1,15 @@
+import { ARRIVAL_ANSWER, PRICE_ANSWER } from './site';
+
 // Shared FAQ: rendered on /intrebari-frecvente, in its FAQPage JSON-LD and in /llms.txt.
-// TODO(confirmare operator): răspunsurile despre vehicule, timp și servicii la fața locului.
+// TODO(confirmare operator): răspunsurile despre vehicule și servicii la fața locului.
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "Cât costă o tractare auto în Sibiu?",
-    a: "Prețul depinde de distanță, de tipul și starea vehiculului și de locul preluării. Sunați la +40 742 916 370, spuneți-ne locația și destinația, iar prețul vi-l comunicăm înainte de plecarea platformei."
+    a: PRICE_ANSWER
   },
   {
     q: "În cât timp ajungeți la locul incidentului?",
-    a: "Timpul depinde de locul în care vă aflați, de trafic și de intervențiile în curs. Când sunați, vă spunem un timp estimat de sosire pentru locația dumneavoastră."
+    a: ARRIVAL_ANSWER
   },
   {
     q: "Oferiți servicii de tractare 24/7, inclusiv în weekend și sărbători?",

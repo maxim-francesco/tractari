@@ -1,10 +1,10 @@
 import { MapPin, Clock, Phone, CreditCard } from 'lucide-react';
 
 const stats = [
-  // TODO(confirmare operator): timp de sosire și asigurare, înainte de a le afișa ca promisiuni.
-  { label: 'Timp estimat spus la telefon', value: 'Sunați Direct', icon: Phone },
+  // Timpul și prețul de pornire: confirmate de operator pe 29.11.2026.
+  { label: 'De obicei, în Sibiu și până la A1', value: '20–30 min', icon: Phone },
   { label: '24/7, 365 zile pe an', value: 'Non-Stop', icon: Clock },
-  { label: 'Stabilit înainte de plecare', value: 'Preț Clar', icon: CreditCard },
+  { label: 'Preț exact înainte de plecare', value: 'De la 150 lei', icon: CreditCard },
   { label: 'Plus localitățile din jur', value: 'Sibiu și A1', icon: MapPin },
 ];
 
