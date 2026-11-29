@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
-import { timingSafeEqual } from 'node:crypto';
+import { isAuthorized, unauthorized } from '@/lib/report-auth';
 import { googleNetworkLabel, parseIpList, parseMinClicks, summarizeSignatures, toCsv, type ClickRow } from '@/lib/ads-report';
 
 export const dynamic = 'force-dynamic';
@@ -18,42 +18,10 @@ const CSV_COLUMNS = [
   'ts_utc', 'ts_local', 'click_id', 'click_id_type', 'ip', 'user_agent', 'landing_path', 'referer', 'country', 'region', 'city',
 ];
 
-function unauthorized() {
-  return NextResponse.json(
-    { error: 'unauthorized' },
-    { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="ads-report", charset="UTF-8"', 'Cache-Control': 'no-store' } }
-  );
-}
-
-function safeEqual(a: string, b: string): boolean {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  return ab.length === bb.length && timingSafeEqual(ab, bb);
-}
-
 // Query parameters: from / to (YYYY-MM-DD, Europe/Bucharest, inclusive), min_clicks (default 3),
 // format=csv (all logged requests of the repeat clickers), ip=a,b (CSV for these IPs instead),
 // format=csv&group=signature (all logged requests of the flagged browser signatures).
-// Accepted credentials: `?key=`, `Authorization: Bearer <key>`, `X-API-Key: <key>`, or
-// HTTP Basic (any user name, password = ADS_REPORT_KEY; the browser prompts, no secret in the URL).
-function providedKey(request: NextRequest): string | null {
-  const header = request.headers.get('authorization') || '';
-  if (/^Basic\s+/i.test(header)) {
-    try {
-      const decoded = Buffer.from(header.replace(/^Basic\s+/i, ''), 'base64').toString('utf8');
-      return decoded.slice(decoded.indexOf(':') + 1);
-    } catch {
-      return null;
-    }
-  }
-  const bearer = /^Bearer\s+/i.test(header) ? header.replace(/^Bearer\s+/i, '') : null;
-  return request.nextUrl.searchParams.get('key') || bearer || request.headers.get('x-api-key');
-}
-
-function isAuthorized(request: NextRequest, reportKey: string): boolean {
-  const key = providedKey(request);
-  return Boolean(key) && safeEqual(key as string, reportKey);
-}
+// Credentials: see lib/report-auth.
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 

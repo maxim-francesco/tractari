@@ -4,6 +4,7 @@ import './globals.css';
 import CallClickTracker from '@/components/CallClickTracker';
 import ConsentBanner from '@/components/ConsentBanner';
 import ForwardingNumber from '@/components/ForwardingNumber';
+import RepeatClickNotice from '@/components/RepeatClickNotice';
 import {
   AREA_SERVED, BUSINESS_ID, CONSENT_COOKIE, CUI, GOOGLE_MAPS_URL, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PHONE_E164,
   SERVICE_PATHS, SITE_HOST, SITE_NAME, SITE_URL, WEBSITE_ID, absoluteUrl, ogImageUrl,
@@ -185,6 +186,7 @@ export default function RootLayout({
         <ForwardingNumber />
         {children}
         <ConsentBanner />
+        <RepeatClickNotice />
       </body>
     </html>
   );

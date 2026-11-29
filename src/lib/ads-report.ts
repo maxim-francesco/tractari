@@ -1,4 +1,4 @@
-// Pure helpers for /api/ads-clicks-report (no imports, so tests can load this file directly).
+// Pure helpers for the ads click log: report, repeat-click notice, IP exclusion plan (no imports, so tests can load this file directly).
 
 // Networks owned by Google (ARIN/RIPE registry, checked 2026-11-13). Requests from them
 // carry an ad click id but are Chrome prefetches or Google's own fetches, not visitors,
@@ -193,4 +193,114 @@ export function summarizeSignatures(
     });
   }
   return summaries.sort((a, b) => b.distinct_click_ids - a.distinct_click_ids || b.logged_requests - a.logged_requests);
+}
+
+// ---- Repeat-click notice ------------------------------------------------------------
+// A visitor who keeps arriving through the ad is told, on the page, that ad clicks are
+// logged. The visitor is recognised by connection + browser (no cookie is stored).
+
+// Same rule as proxy.ts, so the notice counts the rows the proxy wrote.
+export function clientIp(forwardedFor: string | null, realIp: string | null): string {
+  const first = forwardedFor?.split(',')[0]?.trim();
+  return first || realIp?.trim() || 'unknown';
+}
+
+export function isClickId(value: unknown): value is string {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{1,255}$/.test(value);
+}
+
+// Earlier distinct ad click ids (7 days) after which the notice is shown: the third click.
+const REPEAT_NOTICE_PRIOR_CLICK_IDS = 2;
+
+export function shouldShowRepeatNotice(visitor: {
+  ip: string;
+  userAgent: string | null;
+  priorClickIds: number;
+}): boolean {
+  if (!visitor.userAgent || visitor.ip === 'unknown' || googleNetworkLabel(visitor.ip)) return false;
+  return visitor.priorClickIds >= REPEAT_NOTICE_PRIOR_CLICK_IDS;
+}
+
+// ---- IP exclusion plan --------------------------------------------------------------
+// The repeat clicker of autumn 2026 uses three browsers that no other visitor in the log
+// uses, all behind one home line whose address changes about weekly. The plan lists the
+// line's current address for exclusion in Google Ads and releases the old ones, because
+// the provider hands those to other subscribers.
+
+export function watchedDevice(userAgent: string | null): string | null {
+  if (!userAgent) return null;
+  if (/Android/.test(userAgent) && /\bOPR\//.test(userAgent)) return 'Opera / Android';
+  if (/iPhone|iPad/.test(userAgent) && /\bOPT\//.test(userAgent)) return 'Opera / iOS';
+  if (/Windows NT 6\.1/.test(userAgent) && /Firefox\/115\./.test(userAgent)) return 'Firefox 115 / Windows 7';
+  return null;
+}
+
+export type NetworkKind = 'residential' | 'business' | 'mobile' | 'other' | 'unknown';
+
+// From the registry (RDAP) network name and remarks. Mobile carriers put thousands of
+// customers behind one address, so only fixed lines (a home or a company) are excluded.
+export function networkKind(name: string | null, remarks: string | null): NetworkKind {
+  if (!name && !remarks) return 'unknown';
+  const text = `${name ?? ''} ${remarks ?? ''}`;
+  if (/mobile|\bAPN\b|\b[45]G\b|GSM/i.test(text)) return 'mobile';
+  if (/residential/i.test(text)) return 'residential';
+  if (/business/i.test(text)) return 'business';
+  return 'other';
+}
+
+export type WatchedIp = {
+  ip: string;
+  devices: string[];
+  distinct_click_ids: number;
+  first_ts: string;
+  last_ts: string;
+};
+
+// Addresses in the home country used by a watched device, most recent first.
+export function watchedIps(rows: ClickRow[], options: { homeCountry?: string } = {}): WatchedIp[] {
+  const homeCountry = options.homeCountry ?? 'RO';
+  const groups = new Map<string, { devices: Set<string>; clickIds: Set<string>; first: number; last: number }>();
+  for (const row of rows) {
+    const device = watchedDevice(row.user_agent);
+    const time = new Date(row.ts).getTime();
+    if (!device || !row.ip || row.country !== homeCountry || googleNetworkLabel(row.ip) || !Number.isFinite(time)) continue;
+    const group = groups.get(row.ip) ?? { devices: new Set(), clickIds: new Set(), first: time, last: time };
+    group.devices.add(device);
+    group.clickIds.add(row.click_id ?? '');
+    group.first = Math.min(group.first, time);
+    group.last = Math.max(group.last, time);
+    groups.set(row.ip, group);
+  }
+  return [...groups.entries()]
+    .sort((a, b) => b[1].last - a[1].last)
+    .map(([ip, group]) => ({
+      ip,
+      devices: [...group.devices].sort(),
+      distinct_click_ids: group.clickIds.size,
+      first_ts: new Date(group.first).toISOString(),
+      last_ts: new Date(group.last).toISOString(),
+    }));
+}
+
+export type IpExclusionPlan = {
+  active: WatchedIp[];
+  expired: WatchedIp[];
+  skipped: (WatchedIp & { reason: NetworkKind })[];
+};
+
+// active = fixed line seen within `activeDays`; expired = fixed line, but older.
+export function ipExclusionPlan(
+  ips: WatchedIp[],
+  kinds: Record<string, NetworkKind>,
+  options: { now: Date; activeDays?: number },
+): IpExclusionPlan {
+  const maxAge = (options.activeDays ?? 14) * 86_400_000;
+  const plan: IpExclusionPlan = { active: [], expired: [], skipped: [] };
+  for (const entry of ips) {
+    const kind = kinds[entry.ip] ?? 'unknown';
+    if (kind !== 'residential' && kind !== 'business') plan.skipped.push({ ...entry, reason: kind });
+    else if (options.now.getTime() - new Date(entry.last_ts).getTime() <= maxAge) plan.active.push(entry);
+    else plan.expired.push(entry);
+  }
+  return plan;
 }
