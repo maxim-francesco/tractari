@@ -1,4 +1,4 @@
-import { AREA_SUMMARY, ARRIVAL_MINUTES, BASE_LOCALITY, PHONE_DISPLAY, PHONE_HREF, PRICE_FROM_RON } from '@/lib/site';
+import { AREA_SUMMARY, ARRIVAL_MINUTES, BASE_LOCALITY, BASE_STREET, PHONE_DISPLAY, PHONE_HREF, PRICE_FROM_RON } from '@/lib/site';
 
 // The facts a driver (and an AI answer) needs first, as plain text: phone, where the
 // platform leaves from, usual arrival time, starting price. Values confirmed by the operator.
@@ -28,7 +28,7 @@ export default function QuickFacts() {
           </div>
           <div>
             <dt className={label}>Punct de plecare</dt>
-            <dd className={value}>{BASE_LOCALITY}, județul Sibiu</dd>
+            <dd className={value}>{BASE_STREET}, {BASE_LOCALITY}, județul Sibiu</dd>
           </div>
           <div>
             <dt className={label}>Vehicule</dt>

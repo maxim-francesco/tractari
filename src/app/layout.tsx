@@ -6,7 +6,7 @@ import ConsentBanner from '@/components/ConsentBanner';
 import ForwardingNumber from '@/components/ForwardingNumber';
 import RepeatClickNotice from '@/components/RepeatClickNotice';
 import {
-  AREA_SERVED, BASE_LOCALITY, BUSINESS_ID, CONSENT_COOKIE, CUI, GOOGLE_MAPS_URL, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PHONE_E164,
+  AREA_SERVED, BASE_LOCALITY, BASE_POSTAL_CODE, BASE_STREET, BUSINESS_ID, CONSENT_COOKIE, CUI, GOOGLE_MAPS_URL, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PHONE_E164,
   PRICE_FROM_RON, SERVICE_PATHS, SITE_HOST, SITE_NAME, SITE_URL, WEBSITE_ID, absoluteUrl, ogImageUrl,
 } from '@/lib/site';
 
@@ -101,7 +101,7 @@ if (location.hostname === '${SITE_HOST}') {
 `;
 
 // Operatorul a confirmat pe 29.11.2026 punctul de plecare (Rășinari), prețul de pornire
-// și timpul obișnuit de sosire. TODO(confirmare operator): strada, dacă vrea să o afișeze.
+// și timpul obișnuit de sosire, apoi și adresa completă (aceeași ca pe profilul Google).
 const siteGraph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -123,6 +123,8 @@ const siteGraph = {
       sameAs: [GOOGLE_MAPS_URL],
       address: {
         '@type': 'PostalAddress',
+        streetAddress: BASE_STREET,
+        postalCode: BASE_POSTAL_CODE,
         addressLocality: BASE_LOCALITY,
         addressRegion: 'Sibiu',
         addressCountry: 'RO',

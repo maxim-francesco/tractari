@@ -1,7 +1,7 @@
 import { blogPosts } from '@/lib/blog-data';
 import { FAQ_ITEMS } from '@/lib/faq';
 import {
-  AREA_SERVED, ARRIVAL_MINUTES, BASE_LOCALITY, CUI, GOOGLE_MAPS_URL, LEGAL_NAME, PHONE_DISPLAY, PRICE_FROM_RON, REG_COM,
+  AREA_SERVED, ARRIVAL_MINUTES, BASE_LOCALITY, BASE_POSTAL_CODE, BASE_STREET, CUI, GOOGLE_MAPS_URL, LEGAL_NAME, PHONE_DISPLAY, PRICE_FROM_RON, REG_COM,
   SITE_NAME, WHATSAPP_URL, absoluteUrl,
 } from '@/lib/site';
 
@@ -28,7 +28,7 @@ export function GET() {
     `- Telefon: ${PHONE_DISPLAY} (non-stop)`,
     `- Preț: de la ${PRICE_FROM_RON} lei, în funcție de distanță, de tipul mașinii și de dificultatea încărcării`,
     `- Timp de sosire: de obicei ${ARRIVAL_MINUTES} de minute în Sibiu și până la Autostrada A1`,
-    `- Punct de plecare: ${BASE_LOCALITY}, județul Sibiu`,
+    `- Adresă (punct de plecare): ${BASE_STREET}, ${BASE_POSTAL_CODE} ${BASE_LOCALITY}, județul Sibiu`,
     `- WhatsApp: ${WHATSAPP_URL}`,
     `- Zone deservite: ${AREA_SERVED.join(', ')}, Autostrada A1 (zona Sibiu), Valea Oltului (DN7). Alte localități: la cerere, confirmate telefonic.`,
     `- Profil Google Maps: ${GOOGLE_MAPS_URL}`,

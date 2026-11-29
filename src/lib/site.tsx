@@ -24,6 +24,9 @@ export const REG_COM = 'F02/600/570007';
 // Confirmed by the operator on 29.11.2026: the platform leaves from Rășinari, the price
 // starts at 150 lei, the usual arrival time in Sibiu and up to the A1 is 20–30 minutes.
 export const BASE_LOCALITY = 'Rășinari';
+// Same address as on the Google Business Profile (set there on 29.11.2026).
+export const BASE_STREET = 'Str. Sava P. Barcianu 49';
+export const BASE_POSTAL_CODE = '557200';
 export const PRICE_FROM_RON = 150;
 export const ARRIVAL_MINUTES = '20–30';
 export const AREA_SUMMARY = 'Sibiu și județul Sibiu, Autostrada A1, Valea Oltului (DN7)';
