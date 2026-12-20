@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  clientIp, ipExclusionPlan, isClickId, networkKind, repeatEntryIps, shouldShowRepeatNotice, watchedDevice, watchedIps,
-  withRepeatEntries,
+  clientIp, companionDevice, companionIps, ipExclusionPlan, isClickId, mergePlans, networkKind, pinnedPlan,
+  repeatEntryIps, shouldShowRepeatNotice, watchedDevice, watchedIps, withRepeatEntries,
 } from '../src/lib/ads-report.ts';
 
 const OPERA_ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36 OPR/104.0.0.0';
@@ -64,10 +64,11 @@ test('networkKind: tells fixed lines (home, business) from mobile carriers and d
   assert.equal(networkKind('RO-ORANGE-4G', 'Orange Romania Mobile Internet'), 'mobile');
   assert.equal(networkKind('M247-Europe-SRL', 'M247 Europe SRL Romania Infrastructure'), 'other');
   assert.equal(networkKind('RO-RCS-RDS', 'RCS & RDS Business City: Sibiu INFRA-AW'), 'business');
+  assert.equal(networkKind('RO-DIALOG-20140414', null), 'mobile'); // Orange Romania, not a VPN
   assert.equal(networkKind(null, null), 'unknown');
 });
 
-test('watchedIps: one summary per home-country address used by a watched device', () => {
+test('watchedIps: one summary per address used by a watched device, any country', () => {
   const rows = [
     row('2026-11-21T15:51:00Z', 'w1', '82.77.77.253', FIREFOX_WIN7),
     row('2026-11-21T16:02:00Z', 'w2', '82.77.77.253', FIREFOX_WIN7),
@@ -79,11 +80,16 @@ test('watchedIps: one summary per home-country address used by a watched device'
     row('2026-11-24T17:03:00Z', 'a3', '162.120.187.80', OPERA_ANDROID), // Google proxy
     row('2026-11-25T12:37:00Z', 'c1', '5.2.215.168', CHROME_ANDROID),
     row('2026-11-25T12:40:00Z', 'x1', null, OPERA_IOS),
+    row('2026-11-25T12:41:00Z', 'x2', '2a02:2f00::1', OPERA_IOS), // the Ads script compares IPv4 only
   ];
   assert.deepEqual(watchedIps(rows), [
     {
       ip: '86.125.197.209', devices: ['Opera / iOS'], distinct_click_ids: 1,
       first_ts: '2026-11-29T11:17:00.000Z', last_ts: '2026-11-29T11:17:00.000Z',
+    },
+    {
+      ip: '45.86.86.150', devices: ['Opera / Android'], distinct_click_ids: 1,
+      first_ts: '2026-11-24T18:02:00.000Z', last_ts: '2026-11-24T18:02:00.000Z',
     },
     {
       ip: '82.77.77.253', devices: ['Firefox 115 / Windows 7', 'Opera / Android'], distinct_click_ids: 3,
@@ -119,6 +125,54 @@ test('ipExclusionPlan: recent fixed lines are excluded, old ones released, the r
     ['188.213.242.20', 'other'],
     ['86.123.229.219', 'unknown'],
   ]);
+});
+
+test('ipExclusionPlan: a VPN is excluded for 7 days after each visit, a mobile carrier never', () => {
+  const rows = [
+    row('2026-12-01T10:00:00Z', 'v1', '185.181.103.101', OPERA_ANDROID),
+    row('2026-12-01T10:00:00Z', 'm1', '93.122.248.250', OPERA_IOS),
+  ];
+  const kinds = { '185.181.103.101': 'other', '93.122.248.250': 'mobile' };
+  const planAt = (log, now) => ipExclusionPlan(watchedIps(log), kinds, { now: new Date(now), vpnDays: 7 });
+  const ips = (entries) => entries.map((entry) => entry.ip);
+
+  assert.deepEqual(ips(planAt(rows, '2026-12-08T10:00:00Z').active), ['185.181.103.101']);
+  assert.deepEqual(ips(planAt(rows, '2026-12-08T10:00:01Z').expired), ['185.181.103.101']);
+  assert.deepEqual(ips(planAt(rows, '2026-12-01T10:00:01Z').skipped), ['93.122.248.250']);
+  // It comes back after the release: excluded again, for another 7 days.
+  const returned = [...rows, row('2026-12-12T10:00:00Z', 'v2', '185.181.103.101', OPERA_ANDROID)];
+  assert.deepEqual(ips(planAt(returned, '2026-12-19T10:00:00Z').active), ['185.181.103.101']);
+  assert.deepEqual(ips(planAt(returned, '2026-12-19T10:00:01Z').expired), ['185.181.103.101']);
+});
+
+test('companionIps: Safari 26.6.1 on iPhone counts from the second different click', () => {
+  assert.equal(companionDevice(SAFARI_IOS), 'Safari 26.6.1 / iOS');
+  assert.equal(companionDevice(SAFARI_IOS.replace('26.6.1', '26.6')), null);
+  assert.equal(companionDevice(OPERA_IOS.replace('26.6', '26.6.1')), null); // Opera has its own rule
+  assert.equal(companionDevice(CHROME_ANDROID), null);
+  assert.equal(companionDevice(null), null);
+  assert.deepEqual(companionIps([
+    row('2026-12-12T06:58:00Z', 's1', '82.76.245.205', SAFARI_IOS),
+    row('2026-12-14T06:39:00Z', 's2', '82.76.245.205', SAFARI_IOS),
+    row('2026-12-09T16:19:00Z', 's3', '86.123.229.230', SAFARI_IOS), // one click, reloaded
+    row('2026-12-09T16:20:00Z', 's3', '86.123.229.230', SAFARI_IOS),
+  ]).map((entry) => [entry.ip, entry.distinct_click_ids]), [['82.76.245.205', 2]]);
+});
+
+test('pinnedPlan and mergePlans: pinned until the date, and active wins over expired', () => {
+  const until = '2027-01-04T00:00:00+02:00';
+  const pinned = { '82.76.245.205': until };
+  const before = pinnedPlan(pinned, new Date('2027-01-03T21:59:59Z'));
+  const after = pinnedPlan(pinned, new Date('2027-01-03T22:00:00Z'));
+  assert.deepEqual([before.active.length, before.expired.length], [1, 0]);
+  assert.deepEqual([after.active.length, after.expired.length], [0, 1]);
+
+  const entry = { ip: '82.76.245.205', devices: [], distinct_click_ids: 1, first_ts: '', last_ts: '' };
+  const old = { active: [], expired: [entry], skipped: [{ ...entry, reason: 'mobile' }] };
+  const seenAgain = { active: [entry], expired: [], skipped: [] };
+  for (const merged of [mergePlans(before, old), mergePlans(after, seenAgain)]) {
+    assert.deepEqual([merged.active.length, merged.expired.length, merged.skipped.length], [1, 0, 0]);
+  }
 });
 
 test('repeatEntryIps: three different clicks from one address within an hour, any browser', () => {

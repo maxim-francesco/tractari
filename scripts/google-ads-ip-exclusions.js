@@ -4,10 +4,11 @@
  * NU rulează în Node: se lipește în contul Google Ads 126-774-8882.
  *
  * Ține la zi excluderile de IP ale campaniei:
- *  - adaugă adresele din `active`: orice adresă cu 3 clicuri diferite pe reclamă într-o oră și
- *    liniile fixe folosite de browserele urmărite. Rămân 14 zile; cele de date mobile, o zi;
+ *  - adaugă adresele din `active`: liniile fixe (Wi-Fi) folosite de browserele urmărite, 14 zile
+ *    de la ultima vizită; VPN-urile lor, 7 zile, apoi din nou dacă revin; orice adresă cu 3
+ *    clicuri diferite pe reclamă într-o oră (pe date mobile, doar o zi);
  *  - scoate adresele din `expired` (mai vechi: operatorul le-a dat altor abonați);
- *  - nu atinge nicio altă excludere din campanie (rețelele VPN adăugate de mână rămân).
+ *  - nu atinge nicio altă excludere din campanie.
  * Lista vine de la /api/ads-ip-exclusions, care o calculează din jurnalul site-ului.
  *
  * Înainte de prima rulare: completează KEY și rulează „Previzualizare”.

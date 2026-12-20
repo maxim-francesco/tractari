@@ -2,21 +2,31 @@ import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
 import { isAuthorized, isAuthorizedByHash, unauthorized } from '@/lib/report-auth';
 import {
-  ipExclusionPlan, networkKind, repeatEntryIps, watchedIps, withRepeatEntries, type ClickRow, type NetworkKind,
+  companionIps, ipExclusionPlan, mergePlans, networkKind, pinnedPlan, repeatEntryIps, watchedIps, withRepeatEntries,
+  type ClickRow, type NetworkKind,
 } from '@/lib/ads-report';
 
 export const dynamic = 'force-dynamic';
 
 // Read by scripts/google-ads-ip-exclusions.js (a Google Ads script) to keep the campaign's
 // IP exclusions up to date: `active` is added there, `expired` is removed, `skipped` is left
-// alone. Two rules fill the list: the watched browsers of the repeat clicker (fixed lines
-// only), and any address with three different ad clicks within an hour.
-const HOME_COUNTRY = 'RO';
-const LOOKBACK_DAYS = 45;
+// alone. The list is filled by: the watched browsers of the repeat clicker (fixed lines and
+// VPNs, any country), his iPhone's plain Safari on fixed lines, any address with three
+// different ad clicks within an hour, and the addresses pinned below.
+const LOOKBACK_DAYS = 30;
 const ACTIVE_DAYS = 14;
+const VPN_DAYS = 7;
 // Mobile carriers put many customers behind one address, so those are released sooner.
 const SHARED_DAYS = 1;
-const MAX_LOOKUPS = 50;
+const MAX_LOOKUPS = 80;
+// Fixed lines the repeat clicker used in November and December 2026, excluded on request.
+const PINNED_UNTIL = '2027-01-04T00:00:00+02:00';
+const PINNED: Record<string, string> = {
+  '82.76.245.205': PINNED_UNTIL,
+  '82.76.153.146': PINNED_UNTIL,
+  '82.77.77.253': PINNED_UNTIL,
+  '86.125.197.209': PINNED_UNTIL,
+};
 // SHA-256 of the key the Google Ads script sends. The key opens this endpoint only and is
 // kept outside the repository; ADS_REPORT_KEY works here too.
 const EXCLUSIONS_KEY_SHA256 = 'cb925cfc26299d3d60e216a614132d84414f0601d26650ec44b7ff88e1555400';
@@ -63,9 +73,10 @@ export async function GET(request: NextRequest) {
     `) as ClickRow[];
 
     const repeats = repeatEntryIps(rows);
-    const watched = watchedIps(rows, { homeCountry: HOME_COUNTRY });
-    // Repeat entries first: they must not fall past the lookup limit.
-    const ips = [...new Set([...repeats, ...watched].map((entry) => entry.ip))].slice(0, MAX_LOOKUPS);
+    const watched = watchedIps(rows);
+    const companions = companionIps(rows);
+    // Watched browsers last: they are the many, so only their oldest can pass the lookup limit.
+    const ips = [...new Set([...repeats, ...companions, ...watched].map((entry) => entry.ip))].slice(0, MAX_LOOKUPS);
     const lookups = await Promise.all(ips.map(lookupNetwork));
     const kinds: Record<string, NetworkKind> = {};
     const networks: Record<string, string | null> = {};
@@ -76,7 +87,11 @@ export async function GET(request: NextRequest) {
 
     const now = new Date();
     const plan = withRepeatEntries(
-      ipExclusionPlan(watched, kinds, { now, activeDays: ACTIVE_DAYS }),
+      mergePlans(
+        pinnedPlan(PINNED, now),
+        ipExclusionPlan(watched, kinds, { now, activeDays: ACTIVE_DAYS, vpnDays: VPN_DAYS }),
+        ipExclusionPlan(companions, kinds, { now, activeDays: ACTIVE_DAYS }),
+      ),
       repeats,
       kinds,
       { now, activeDays: ACTIVE_DAYS, sharedDays: SHARED_DAYS },
@@ -87,7 +102,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         generated_at: new Date().toISOString(),
-        note: `Last ${LOOKBACK_DAYS} days. Listed: addresses with 3 different ad clicks within an hour, any browser; and home-country fixed lines used by the watched browsers (Opera on Android, Opera on iOS, Firefox 115 on Windows 7). active = seen in the last ${ACTIVE_DAYS} days (mobile or unknown network: ${SHARED_DAYS}): exclude. expired = older: release. skipped = watched browser on a network that is not a fixed line: leave alone.`,
+        note: `Last ${LOOKBACK_DAYS} days. Listed: addresses with 3 different ad clicks within an hour, any browser; fixed lines and VPNs used by the watched browsers (Opera on Android, Opera on iOS, Firefox 115 on Windows 7); fixed lines with 2 different clicks from Safari 26.6.1 on iPhone; addresses pinned by hand. active = exclude: fixed lines for ${ACTIVE_DAYS} days after the last visit, VPNs ${VPN_DAYS}, repeat entries on mobile or unknown networks ${SHARED_DAYS}. expired = older: release. skipped = mobile or unknown network: leave alone.`,
         active: withNetwork(plan.active),
         expired: withNetwork(plan.expired),
         skipped: withNetwork(plan.skipped),

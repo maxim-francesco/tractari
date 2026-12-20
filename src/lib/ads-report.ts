@@ -225,7 +225,8 @@ export function shouldShowRepeatNotice(visitor: {
 // The repeat clicker of autumn 2026 uses three browsers that no other visitor in the log
 // uses, all behind one home line whose address changes about weekly. The plan lists the
 // line's current address for exclusion in Google Ads and releases the old ones, because
-// the provider hands those to other subscribers.
+// the provider hands those to other subscribers. VPN addresses are listed for a shorter
+// time; a new visit through the same one starts the count again.
 
 export function watchedDevice(userAgent: string | null): string | null {
   if (!userAgent) return null;
@@ -235,6 +236,15 @@ export function watchedDevice(userAgent: string | null): string | null {
   return null;
 }
 
+// The same iPhone also arrives with plain Safari 26.6.1, on the addresses Opera uses. Other
+// people have that version too, so it counts only on a fixed line and from the second click.
+const COMPANION_MIN_CLICKS = 2;
+
+export function companionDevice(userAgent: string | null): string | null {
+  return userAgent && /iPhone/.test(userAgent) && /Version\/26\.6\.1 Mobile\/\S+ Safari\/[\d.]+$/.test(userAgent)
+    ? 'Safari 26.6.1 / iOS' : null;
+}
+
 export type NetworkKind = 'residential' | 'business' | 'mobile' | 'other' | 'unknown';
 
 // From the registry (RDAP) network name and remarks. Mobile carriers put thousands of
@@ -242,7 +252,8 @@ export type NetworkKind = 'residential' | 'business' | 'mobile' | 'other' | 'unk
 export function networkKind(name: string | null, remarks: string | null): NetworkKind {
   if (!name && !remarks) return 'unknown';
   const text = `${name ?? ''} ${remarks ?? ''}`;
-  if (/mobile|\bAPN\b|\b[45]G\b|GSM/i.test(text)) return 'mobile';
+  // RO-DIALOG is Orange Romania's older block: a carrier, although its name does not say so.
+  if (/mobile|\bAPN\b|\b[45]G\b|GSM|RO-DIALOG/i.test(text)) return 'mobile';
   if (/residential/i.test(text)) return 'residential';
   if (/business/i.test(text)) return 'business';
   return 'other';
@@ -256,14 +267,17 @@ export type WatchedIp = {
   last_ts: string;
 };
 
-// Addresses in the home country used by a watched device, most recent first.
-export function watchedIps(rows: ClickRow[], options: { homeCountry?: string } = {}): WatchedIp[] {
-  const homeCountry = options.homeCountry ?? 'RO';
+// Addresses used by a watched device, in any country, most recent first.
+export function watchedIps(
+  rows: ClickRow[],
+  options: { device?: (userAgent: string | null) => string | null; minClicks?: number } = {},
+): WatchedIp[] {
+  const deviceOf = options.device ?? watchedDevice;
   const groups = new Map<string, { devices: Set<string>; clickIds: Set<string>; first: number; last: number }>();
   for (const row of rows) {
-    const device = watchedDevice(row.user_agent);
+    const device = deviceOf(row.user_agent);
     const time = new Date(row.ts).getTime();
-    if (!device || !row.ip || row.country !== homeCountry || googleNetworkLabel(row.ip) || !Number.isFinite(time)) continue;
+    if (!device || !row.ip || ipv4ToInt(row.ip) === null || googleNetworkLabel(row.ip) || !Number.isFinite(time)) continue;
     const group = groups.get(row.ip) ?? { devices: new Set(), clickIds: new Set(), first: time, last: time };
     group.devices.add(device);
     group.clickIds.add(row.click_id ?? '');
@@ -272,6 +286,7 @@ export function watchedIps(rows: ClickRow[], options: { homeCountry?: string } =
     groups.set(row.ip, group);
   }
   return [...groups.entries()]
+    .filter(([, group]) => group.clickIds.size >= (options.minClicks ?? 1))
     .sort((a, b) => b[1].last - a[1].last)
     .map(([ip, group]) => ({
       ip,
@@ -282,24 +297,31 @@ export function watchedIps(rows: ClickRow[], options: { homeCountry?: string } =
     }));
 }
 
+export function companionIps(rows: ClickRow[]): WatchedIp[] {
+  return watchedIps(rows, { device: companionDevice, minClicks: COMPANION_MIN_CLICKS });
+}
+
 export type IpExclusionPlan = {
   active: WatchedIp[];
   expired: WatchedIp[];
   skipped: (WatchedIp & { reason: NetworkKind })[];
 };
 
-// active = fixed line seen within `activeDays`; expired = fixed line, but older.
+// active = fixed line seen within `activeDays`, or VPN / data centre seen within `vpnDays`;
+// expired = the same, but older. Mobile carriers and unnamed networks are skipped, and so
+// are VPNs when `vpnDays` is not given.
 export function ipExclusionPlan(
   ips: WatchedIp[],
   kinds: Record<string, NetworkKind>,
-  options: { now: Date; activeDays?: number },
+  options: { now: Date; activeDays?: number; vpnDays?: number },
 ): IpExclusionPlan {
-  const maxAge = (options.activeDays ?? 14) * 86_400_000;
   const plan: IpExclusionPlan = { active: [], expired: [], skipped: [] };
   for (const entry of ips) {
     const kind = kinds[entry.ip] ?? 'unknown';
-    if (kind !== 'residential' && kind !== 'business') plan.skipped.push({ ...entry, reason: kind });
-    else if (options.now.getTime() - new Date(entry.last_ts).getTime() <= maxAge) plan.active.push(entry);
+    const days = kind === 'residential' || kind === 'business' ? (options.activeDays ?? 14)
+      : kind === 'other' ? options.vpnDays : undefined;
+    if (days === undefined) plan.skipped.push({ ...entry, reason: kind });
+    else if (options.now.getTime() - new Date(entry.last_ts).getTime() <= days * 86_400_000) plan.active.push(entry);
     else plan.expired.push(entry);
   }
   return plan;
@@ -368,6 +390,29 @@ export function withRepeatEntries(
   const released = expired.filter(({ ip }) => !activeIps.has(ip));
   const listed = new Set([...activeIps, ...released.map(({ ip }) => ip)]);
   return { active, expired: released, skipped: plan.skipped.filter(({ ip }) => !listed.has(ip)) };
+}
+
+// Puts one plan over another: an address active in either is active.
+export function mergePlans(...plans: IpExclusionPlan[]): IpExclusionPlan {
+  const unique = <T extends { ip: string }>(entries: T[], taken: Set<string>) => entries.filter(({ ip }) => {
+    if (taken.has(ip)) return false;
+    taken.add(ip);
+    return true;
+  });
+  const taken = new Set<string>();
+  const active = unique(plans.flatMap((plan) => plan.active), taken);
+  const expired = unique(plans.flatMap((plan) => plan.expired), taken);
+  return { active, expired, skipped: unique(plans.flatMap((plan) => plan.skipped), taken) };
+}
+
+// Addresses excluded by hand until a date, then released like the others.
+export function pinnedPlan(pinned: Record<string, string>, now: Date): IpExclusionPlan {
+  const plan: IpExclusionPlan = { active: [], expired: [], skipped: [] };
+  for (const [ip, until] of Object.entries(pinned)) {
+    const entry = { ip, devices: [], distinct_click_ids: 0, first_ts: '', last_ts: '' };
+    (now < new Date(until) ? plan.active : plan.expired).push(entry);
+  }
+  return plan;
 }
 
 // ---- Call taps ----------------------------------------------------------------------
