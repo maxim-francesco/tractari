@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  clientIp, ipExclusionPlan, isClickId, networkKind, shouldShowRepeatNotice, watchedDevice, watchedIps,
+  clientIp, ipExclusionPlan, isClickId, networkKind, repeatEntryIps, shouldShowRepeatNotice, watchedDevice, watchedIps,
+  withRepeatEntries,
 } from '../src/lib/ads-report.ts';
 
 const OPERA_ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36 OPR/104.0.0.0';
@@ -118,4 +119,67 @@ test('ipExclusionPlan: recent fixed lines are excluded, old ones released, the r
     ['188.213.242.20', 'other'],
     ['86.123.229.219', 'unknown'],
   ]);
+});
+
+test('repeatEntryIps: three different clicks from one address within an hour, any browser', () => {
+  const rows = [
+    // Three clicks in exactly 60 minutes, two browsers.
+    row('2026-12-20T00:00:00Z', 'a1', '82.76.1.1', CHROME_ANDROID),
+    row('2026-12-20T00:30:00Z', 'a2', '82.76.1.1', SAFARI_IOS),
+    row('2026-12-20T01:00:00Z', 'a3', '82.76.1.1', CHROME_ANDROID),
+    row('2026-12-20T09:00:00Z', 'a4', '82.76.1.1', CHROME_ANDROID), // later single click does not extend it
+    // Three clicks in 60 minutes and one second.
+    row('2026-12-20T00:00:00Z', 'b1', '82.76.1.2', CHROME_ANDROID),
+    row('2026-12-20T00:30:00Z', 'b2', '82.76.1.2', CHROME_ANDROID),
+    row('2026-12-20T01:00:01Z', 'b3', '82.76.1.2', CHROME_ANDROID),
+    // Two clicks, one of them logged twice.
+    row('2026-12-20T00:00:00Z', 'c1', '82.76.1.3', CHROME_ANDROID),
+    row('2026-12-20T00:10:00Z', 'c2', '82.76.1.3', CHROME_ANDROID),
+    row('2026-12-20T00:45:00Z', 'c2', '82.76.1.3', CHROME_ANDROID),
+    // Google proxy, missing and IPv6 addresses.
+    ...['162.120.187.80', 'unknown', null, '2a02:2f00::1'].flatMap((ip) =>
+      ['1', '2', '3'].map((n) => row(`2026-12-20T00:0${n}:00Z`, `${ip}-${n}`, ip, CHROME_ANDROID))),
+    // Abroad counts too.
+    row('2026-12-20T02:02:00Z', 'd3', '45.86.86.150', OPERA_ANDROID, 'MD'),
+    row('2026-12-20T02:00:00Z', 'd1', '45.86.86.150', OPERA_ANDROID, 'MD'),
+    row('2026-12-20T02:01:00Z', 'd2', '45.86.86.150', OPERA_ANDROID, 'MD'),
+  ];
+  assert.deepEqual(repeatEntryIps(rows), [
+    {
+      ip: '45.86.86.150', devices: ['Opera 104 / Android'], distinct_click_ids: 3,
+      first_ts: '2026-12-20T02:00:00.000Z', last_ts: '2026-12-20T02:02:00.000Z',
+    },
+    {
+      ip: '82.76.1.1', devices: ['Chrome 158 / Android', 'Safari 26 / iOS'], distinct_click_ids: 4,
+      first_ts: '2026-12-20T00:00:00.000Z', last_ts: '2026-12-20T01:00:00.000Z',
+    },
+  ]);
+});
+
+test('withRepeatEntries: fixed lines and data centres stay 14 days, shared addresses one day', () => {
+  const now = new Date('2026-12-20T12:00:00Z');
+  const ip = (address, lastTs) => ({
+    ip: address, devices: [], distinct_click_ids: 3, first_ts: lastTs, last_ts: lastTs,
+  });
+  const kinds = {
+    '10.0.0.1': 'residential', '10.0.0.2': 'other', '10.0.0.3': 'mobile', '10.0.0.4': 'mobile',
+    '10.0.0.6': 'residential', '10.0.0.7': 'residential', '10.0.0.8': 'mobile',
+  };
+  const watched = ipExclusionPlan([
+    ip('10.0.0.3', '2026-12-20T10:00:00.000Z'), // mobile: skipped by the watched-browser rule
+    ip('10.0.0.8', '2026-12-20T10:00:00.000Z'), // mobile, no repeat entries
+    ip('10.0.0.7', '2026-12-19T10:00:00.000Z'), // fixed line, still active as a watched browser
+  ], kinds, { now });
+  const plan = withRepeatEntries(watched, [
+    ip('10.0.0.1', '2026-12-07T12:00:00.000Z'), // 13 days
+    ip('10.0.0.2', '2026-12-07T12:00:00.000Z'),
+    ip('10.0.0.3', '2026-12-20T10:00:00.000Z'),
+    ip('10.0.0.4', '2026-12-19T11:59:59.000Z'), // over a day
+    ip('10.0.0.5', '2026-12-19T11:59:59.000Z'), // unknown network, over a day
+    ip('10.0.0.6', '2026-12-06T11:59:59.000Z'), // over 14 days
+    ip('10.0.0.7', '2026-12-01T12:00:00.000Z'), // old repeat entries must not release it
+  ], kinds, { now });
+  assert.deepEqual(plan.active.map((entry) => entry.ip), ['10.0.0.7', '10.0.0.1', '10.0.0.2', '10.0.0.3']);
+  assert.deepEqual(plan.expired.map((entry) => entry.ip), ['10.0.0.4', '10.0.0.5', '10.0.0.6']);
+  assert.deepEqual(plan.skipped.map((entry) => entry.ip), ['10.0.0.8']);
 });

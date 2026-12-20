@@ -305,6 +305,71 @@ export function ipExclusionPlan(
   return plan;
 }
 
+// ---- Repeat entries from one address ------------------------------------------------
+// Whatever the browser: three different ad clicks from one address within an hour put that
+// address on the exclusion list.
+
+const REPEAT_ENTRY_WINDOW_MS = 60 * 60 * 1000;
+const REPEAT_ENTRY_MIN_CLICKS = 3;
+
+// Addresses with such an hour, most recent first; first_ts/last_ts are the latest one.
+// Google's own networks are left out (real visitors share them). IPv4 only, the form in
+// which the Google Ads script compares addresses.
+export function repeatEntryIps(rows: ClickRow[]): WatchedIp[] {
+  const groups = new Map<string, { devices: Set<string>; firstSeen: Map<string, number> }>();
+  for (const row of rows) {
+    const time = new Date(row.ts).getTime();
+    if (!row.ip || !row.click_id || ipv4ToInt(row.ip) === null || googleNetworkLabel(row.ip) || !Number.isFinite(time)) continue;
+    const group = groups.get(row.ip) ?? { devices: new Set(), firstSeen: new Map() };
+    if (row.user_agent) group.devices.add(browserName(row.user_agent));
+    // A reloaded page logs the same click id again; only its first visit is an entry.
+    group.firstSeen.set(row.click_id, Math.min(group.firstSeen.get(row.click_id) ?? time, time));
+    groups.set(row.ip, group);
+  }
+
+  const found: WatchedIp[] = [];
+  for (const [ip, group] of groups) {
+    const times = [...group.firstSeen.values()].sort((a, b) => a - b);
+    for (let end = times.length - 1; end >= REPEAT_ENTRY_MIN_CLICKS - 1; end--) {
+      const start = times[end - REPEAT_ENTRY_MIN_CLICKS + 1];
+      if (times[end] - start > REPEAT_ENTRY_WINDOW_MS) continue;
+      found.push({
+        ip,
+        devices: [...group.devices].sort(),
+        distinct_click_ids: times.length,
+        first_ts: new Date(start).toISOString(),
+        last_ts: new Date(times[end]).toISOString(),
+      });
+      break;
+    }
+  }
+  return found.sort((a, b) => b.last_ts.localeCompare(a.last_ts));
+}
+
+// Adds the repeat entries to the watched-browser plan. Fixed lines and data centres stay
+// excluded for `activeDays`. A mobile carrier's address (or one the registry does not name)
+// is shared by many drivers, so it is released after `sharedDays`.
+export function withRepeatEntries(
+  plan: IpExclusionPlan,
+  repeats: WatchedIp[],
+  kinds: Record<string, NetworkKind>,
+  options: { now: Date; activeDays?: number; sharedDays?: number },
+): IpExclusionPlan {
+  const active = [...plan.active];
+  const expired = [...plan.expired];
+  for (const entry of repeats) {
+    const kind = kinds[entry.ip] ?? 'unknown';
+    const days = kind === 'mobile' || kind === 'unknown' ? (options.sharedDays ?? 1) : (options.activeDays ?? 14);
+    const recent = options.now.getTime() - new Date(entry.last_ts).getTime() <= days * 86_400_000;
+    const list = recent ? active : expired;
+    if (!list.some(({ ip }) => ip === entry.ip)) list.push(entry);
+  }
+  const activeIps = new Set(active.map(({ ip }) => ip));
+  const released = expired.filter(({ ip }) => !activeIps.has(ip));
+  const listed = new Set([...activeIps, ...released.map(({ ip }) => ip)]);
+  return { active, expired: released, skipped: plan.skipped.filter(({ ip }) => !listed.has(ip)) };
+}
+
 // ---- Call taps ----------------------------------------------------------------------
 // A tap on a phone or WhatsApp link, sent by the page to /api/call-tap. Logged next to the
 // ad clicks, so the share of ad visits that try to call is known without cookies. A tap is

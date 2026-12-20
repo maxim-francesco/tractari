@@ -1,25 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
 import { isAuthorized, isAuthorizedByHash, unauthorized } from '@/lib/report-auth';
-import { ipExclusionPlan, networkKind, watchedIps, type ClickRow, type NetworkKind } from '@/lib/ads-report';
+import {
+  ipExclusionPlan, networkKind, repeatEntryIps, watchedIps, withRepeatEntries, type ClickRow, type NetworkKind,
+} from '@/lib/ads-report';
 
 export const dynamic = 'force-dynamic';
 
 // Read by scripts/google-ads-ip-exclusions.js (a Google Ads script) to keep the campaign's
-// IP exclusions on the repeat clicker's current home address: `active` is added there,
-// `expired` is removed, `skipped` is never excluded (mobile carriers, data centres).
+// IP exclusions up to date: `active` is added there, `expired` is removed, `skipped` is left
+// alone. Two rules fill the list: the watched browsers of the repeat clicker (fixed lines
+// only), and any address with three different ad clicks within an hour.
 const HOME_COUNTRY = 'RO';
 const LOOKBACK_DAYS = 45;
 const ACTIVE_DAYS = 14;
-const MAX_LOOKUPS = 25;
+// Mobile carriers put many customers behind one address, so those are released sooner.
+const SHARED_DAYS = 1;
+const MAX_LOOKUPS = 50;
 // SHA-256 of the key the Google Ads script sends. The key opens this endpoint only and is
 // kept outside the repository; ADS_REPORT_KEY works here too.
 const EXCLUSIONS_KEY_SHA256 = 'cb925cfc26299d3d60e216a614132d84414f0601d26650ec44b7ff88e1555400';
 
 // Network owner from the RIPE registry, which covers Europe (rdap.org, the cross-registry
 // redirector, answers 403 to server-side requests). A failed lookup or an address outside
-// RIPE yields 'unknown', which the plan skips, so an address is excluded only when it is
-// known to be a fixed line.
+// RIPE yields 'unknown': the watched-browser rule skips it, the repeat-entry rule keeps it
+// excluded only for SHARED_DAYS.
 async function lookupNetwork(ip: string): Promise<{ kind: NetworkKind; network: string | null }> {
   try {
     const response = await fetch(`https://rdap.db.ripe.net/ip/${ip}`, {
@@ -48,32 +53,41 @@ export async function GET(request: NextRequest) {
 
   try {
     const sql = neon(dbUrl);
-    // Coarse filter in SQL; watchedDevice() makes the exact decision.
+    // TEST-* ids are our own checks of the site.
     const rows = (await sql`
       SELECT ts, click_id, ip, user_agent, country
       FROM ads_clicks
       WHERE ts >= now() - make_interval(days => ${LOOKBACK_DAYS})
-        AND (user_agent LIKE '%OPR/%' OR user_agent LIKE '%OPT/%' OR user_agent LIKE '%Windows NT 6.1%')
+        AND click_id NOT LIKE 'TEST-%'
       ORDER BY ts
     `) as ClickRow[];
 
-    const ips = watchedIps(rows, { homeCountry: HOME_COUNTRY }).slice(0, MAX_LOOKUPS);
-    const lookups = await Promise.all(ips.map((entry) => lookupNetwork(entry.ip)));
+    const repeats = repeatEntryIps(rows);
+    const watched = watchedIps(rows, { homeCountry: HOME_COUNTRY });
+    // Repeat entries first: they must not fall past the lookup limit.
+    const ips = [...new Set([...repeats, ...watched].map((entry) => entry.ip))].slice(0, MAX_LOOKUPS);
+    const lookups = await Promise.all(ips.map(lookupNetwork));
     const kinds: Record<string, NetworkKind> = {};
     const networks: Record<string, string | null> = {};
-    ips.forEach((entry, index) => {
-      kinds[entry.ip] = lookups[index].kind;
-      networks[entry.ip] = lookups[index].network;
+    ips.forEach((ip, index) => {
+      kinds[ip] = lookups[index].kind;
+      networks[ip] = lookups[index].network;
     });
 
-    const plan = ipExclusionPlan(ips, kinds, { now: new Date(), activeDays: ACTIVE_DAYS });
+    const now = new Date();
+    const plan = withRepeatEntries(
+      ipExclusionPlan(watched, kinds, { now, activeDays: ACTIVE_DAYS }),
+      repeats,
+      kinds,
+      { now, activeDays: ACTIVE_DAYS, sharedDays: SHARED_DAYS },
+    );
     const withNetwork = <T extends { ip: string }>(entries: T[]) =>
-      entries.map((entry) => ({ ...entry, network: networks[entry.ip] }));
+      entries.map((entry) => ({ ...entry, network: networks[entry.ip] ?? null }));
 
     return NextResponse.json(
       {
         generated_at: new Date().toISOString(),
-        note: `Home-country addresses used in the last ${LOOKBACK_DAYS} days by the watched browsers (Opera on Android, Opera on iOS, Firefox 115 on Windows 7). active = fixed line (home or company) seen in the last ${ACTIVE_DAYS} days: exclude. expired = fixed line, but older: release. skipped = never exclude.`,
+        note: `Last ${LOOKBACK_DAYS} days. Listed: addresses with 3 different ad clicks within an hour, any browser; and home-country fixed lines used by the watched browsers (Opera on Android, Opera on iOS, Firefox 115 on Windows 7). active = seen in the last ${ACTIVE_DAYS} days (mobile or unknown network: ${SHARED_DAYS}): exclude. expired = older: release. skipped = watched browser on a network that is not a fixed line: leave alone.`,
         active: withNetwork(plan.active),
         expired: withNetwork(plan.expired),
         skipped: withNetwork(plan.skipped),

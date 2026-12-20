@@ -3,8 +3,9 @@
  * Google Ads script (Instrumente → Acțiuni în bloc → Scripturi), programat din oră în oră.
  * NU rulează în Node: se lipește în contul Google Ads 126-774-8882.
  *
- * Ține excluderile de IP ale campaniei pe adresa de acasă curentă a clickerului repetat:
- *  - adaugă adresele din `active` (linie fixă, de casă sau de firmă, văzută în ultimele 14 zile);
+ * Ține la zi excluderile de IP ale campaniei:
+ *  - adaugă adresele din `active`: orice adresă cu 3 clicuri diferite pe reclamă într-o oră și
+ *    liniile fixe folosite de browserele urmărite. Rămân 14 zile; cele de date mobile, o zi;
  *  - scoate adresele din `expired` (mai vechi: operatorul le-a dat altor abonați);
  *  - nu atinge nicio altă excludere din campanie (rețelele VPN adăugate de mână rămân).
  * Lista vine de la /api/ads-ip-exclusions, care o calculează din jurnalul site-ului.
