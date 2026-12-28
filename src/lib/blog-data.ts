@@ -91,7 +91,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: `cat-costa-o-tractare-auto-in-sibiu`,
-    seoTitle: `Cât Costă o Tractare Auto în Sibiu? Preț Tractare pe Km`,
+    seoTitle: `Tractări Auto Sibiu Preț: Cât Costă și Preț pe Km`,
     title: `Cât Costă o Tractare Auto în Sibiu? De Ce Depinde Prețul`,
     date: `2026-02-19`,
     updated: `2026-11-29`,

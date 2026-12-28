@@ -83,7 +83,7 @@ export default function AsistentaRutieraPage() {
         </div>
       </section>
 
-      <QuickFacts />
+      <QuickFacts title="Asistență rutieră Sibiu" />
 
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4">

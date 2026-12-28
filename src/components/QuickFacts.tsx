@@ -23,7 +23,7 @@ export default function QuickFacts({ title = 'Tractare auto Sibiu' }: { title?: 
             <dd className={value}>De obicei {ARRIVAL_MINUTES} de minute în Sibiu și până la Autostrada A1</dd>
           </div>
           <div>
-            <dt className={label}>Preț</dt>
+            <dt className={label}>Preț tractare</dt>
             <dd className={value}>De la {PRICE_FROM_RON} lei; prețul exact îl aflați la telefon, înainte de plecare</dd>
           </div>
           <div>
