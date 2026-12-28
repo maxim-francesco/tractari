@@ -38,7 +38,7 @@ export default function NotFound() {
           <p className="text-xl text-muted-foreground mb-10 leading-relaxed">
             Adresa nu există sau a fost mutată. Dacă aveți nevoie de tractare acum, sunați direct: preluăm apeluri non-stop.
           </p>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl mb-14" asChild>
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl mb-14" asChild>
             <a href={PHONE_HREF} data-cta="not-found">
               <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
               SUNĂ ACUM: {PHONE_DISPLAY}

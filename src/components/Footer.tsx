@@ -25,7 +25,7 @@ export default function Footer() {
               <a href={PHONE_HREF} data-cta="footer" className="flex items-center gap-3 text-white hover:text-primary transition-colors font-black text-lg tracking-tight">
                 <Phone className="w-5 h-5 text-primary" /> {PHONE_DISPLAY}
               </a>
-              <Button size="sm" className="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-black rounded-xl h-10 px-6" asChild>
+              <Button size="sm" className="bg-[#25D366] hover:bg-[#25D366]/90 text-primary-foreground font-black rounded-xl h-10 px-6" asChild>
                 <a href={WHATSAPP_URL} data-cta="footer" target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="w-4 h-4 mr-2" /> WhatsApp
                 </a>

@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                     <p className="text-2xl font-black uppercase tracking-tight mb-4 relative z-10">Ai nevoie de ajutor acum?</p>
                     <p className="text-muted-foreground mb-8 font-medium relative z-10">Preluăm apeluri non-stop pentru Sibiu, împrejurimi și A1. Prețul și timpul estimat vi le spunem la telefon.</p>
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-xl text-lg relative z-10" asChild>
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-xl text-lg relative z-10" asChild>
                       <a href={PHONE_HREF} data-cta="article-mid">
                         <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
                         {PHONE_DISPLAY}
@@ -174,19 +174,19 @@ export default async function BlogPostPage({ params }: Props) {
           </nav>
 
           {/* End of article CTA */}
-          <div className="mt-24 p-12 rounded-[3rem] bg-primary text-white text-center shadow-2xl shadow-primary/30">
+          <div className="mt-24 p-12 rounded-[3rem] bg-primary text-primary-foreground text-center shadow-2xl shadow-primary/30">
             <h2 className="text-3xl md:text-4xl font-black mb-6 uppercase tracking-tight">Ai nevoie de tractare acum?</h2>
             <p className="text-xl mb-10 opacity-90 font-medium">Sunați non-stop. Spuneți-ne locația și destinația, iar noi vă spunem prețul înainte de plecare.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-xl" asChild>
+              <Button size="lg" className="bg-background text-white hover:bg-background/90 hover:text-white font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-xl" asChild>
                 <a href={PHONE_HREF} data-cta="article-bottom">
                   <Phone className="w-6 h-6 mr-3" />
                   {PHONE_DISPLAY}
                 </a>
               </Button>
-              <Button size="lg" variant="outline" className="h-16 px-10 rounded-2xl border-white/40 hover:bg-white/10 font-black text-xl text-white" asChild>
+              <Button size="lg" variant="outline" className="h-16 px-10 rounded-2xl border-black/50 bg-transparent hover:bg-black/10 hover:text-primary-foreground font-black text-xl text-primary-foreground" asChild>
                 <a href={WHATSAPP_URL} data-cta="article-bottom" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="w-6 h-6 mr-3 text-white" />
+                  <MessageCircle className="w-6 h-6 mr-3" />
                   WhatsApp
                 </a>
               </Button>

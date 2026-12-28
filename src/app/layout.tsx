@@ -206,7 +206,7 @@ export default function RootLayout({
         {loadGoogleTag && <script dangerouslySetInnerHTML={{ __html: googleTagLoader }} />}
         <JsonLd data={siteGraph} />
       </head>
-      <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
+      <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
         <CallClickTracker />
         <ForwardingNumber />
         {children}

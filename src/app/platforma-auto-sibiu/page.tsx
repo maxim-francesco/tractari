@@ -60,7 +60,7 @@ export default function PlatformaAutoPage() {
               Aveți nevoie de o platformă în Sibiu? Pleacă din {BASE_LOCALITY} și ajunge de obicei în {ARRIVAL_MINUTES} de minute în oraș și până la A1.
               Transportăm autoturisme și dube, inclusiv mașini care nu mai pornesc.
             </p>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
               <a href={PHONE_HREF} data-cta="service-hero">
                 <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
                 SUNĂ ACUM: {PHONE_DISPLAY}

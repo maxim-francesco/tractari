@@ -43,7 +43,7 @@ export default function DepanareAutoPage() {
           <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
             Nu orice problemă necesită tractare. Sunați și vă spunem dacă situația se poate rezolva la fața locului sau dacă e mai sigur să tractăm mașina.
           </p>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-xl text-lg" asChild>
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-xl text-lg" asChild>
             <a href={PHONE_HREF} data-cta="service-hero">
               <Phone className="w-5 h-5 mr-3" />
               SUNAȚI PENTRU ASISTENȚĂ

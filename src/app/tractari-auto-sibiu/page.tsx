@@ -63,7 +63,7 @@ export default function TractariAutoPage() {
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Tractare pe platformă în municipiul Sibiu, în localitățile din jur și pe Autostrada A1 în zona Sibiu. Sunați, spuneți-ne unde sunteți și unde trebuie dusă mașina, iar noi vă spunem prețul și timpul estimat înainte de plecare.
             </p>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
               <a href={PHONE_HREF} data-cta="service-hero">
                 <Phone className="w-5 h-5 mr-3" />
                 SUNĂ ACUM: {PHONE_DISPLAY}

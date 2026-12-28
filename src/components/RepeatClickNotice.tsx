@@ -48,7 +48,7 @@ export function RepeatClickCard({ onClose }: { onClose: () => void }) {
         <a
           href={PHONE_HREF}
           data-cta="repeat-notice"
-          className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-black text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Phone className="h-5 w-5" aria-hidden="true" />
           {PHONE_DISPLAY}

@@ -56,7 +56,7 @@ export default function TractariA1Page() {
               Ați rămas în pană pe A1 lângă Sibiu? Platforma pleacă din {BASE_LOCALITY} și ajunge de obicei în {ARRIVAL_MINUTES} de minute până la
               autostradă. Tractăm autoturisme și dube, zi și noapte. Prețul pornește de la {PRICE_FROM_RON} lei și îl aflați la telefon, înainte de plecare.
             </p>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
               <a href={PHONE_HREF} data-cta="service-hero">
                 <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
                 SUNĂ ACUM: {PHONE_DISPLAY}

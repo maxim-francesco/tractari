@@ -27,7 +27,7 @@ export default function Testimonials() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center relative z-10">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-lg shadow-xl shadow-primary/30" asChild>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-lg shadow-xl shadow-primary/30" asChild>
                 <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">
                   LASĂ O RECENZIE PE GOOGLE <ExternalLink className="w-5 h-5 ml-2" />
                 </a>

@@ -67,10 +67,10 @@ export default function FAQPage() {
             Vedeți și <Link href="/blog/cum-alegi-un-serviciu-de-tractare-de-incredere" className="text-primary font-bold">cum alegeți un serviciu de tractare de încredere în Sibiu</Link>.
           </p>
 
-          <div className="mt-24 p-12 rounded-[3rem] bg-primary text-white text-center shadow-2xl shadow-primary/30">
+          <div className="mt-24 p-12 rounded-[3rem] bg-primary text-primary-foreground text-center shadow-2xl shadow-primary/30">
             <h2 className="text-3xl md:text-4xl font-black mb-6 uppercase tracking-tight">Mai aveți întrebări?</h2>
             <p className="text-xl mb-10 opacity-90 font-medium">Preluăm apeluri non-stop.</p>
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-xl" asChild>
+            <Button size="lg" className="bg-background text-white hover:bg-background/90 hover:text-white font-black h-auto min-h-16 py-3 whitespace-normal max-w-full px-6 sm:px-10 rounded-2xl text-xl" asChild>
               <a href={PHONE_HREF} data-cta="faq-bottom">
                 <Phone className="w-6 h-6 mr-3" />
                 SUNĂ ACUM: {PHONE_DISPLAY}

@@ -66,7 +66,7 @@ export default function AsistentaRutieraPage() {
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Pană, baterie descărcată sau accident? Preluăm apeluri non-stop pentru Sibiu, localitățile din jur și A1 în zona Sibiu. La telefon vă spunem ce soluție aveți, prețul și timpul estimat.
               </p>
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl" asChild>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl" asChild>
                 <a href={PHONE_HREF} data-cta="service-hero">ASISTENȚĂ: {PHONE_DISPLAY}</a>
               </Button>
             </div>

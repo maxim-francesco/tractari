@@ -61,7 +61,7 @@ export default function TransportAutoPage() {
               Transport programat pe platformă din Sibiu: la service, la RAR, acasă sau o mașină cumpărată din altă localitate. Spuneți-ne de unde, până unde și ce vehicul, iar noi vă dăm prețul și ziua.
             </p>
             <div className="flex gap-4">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl shadow-xl shadow-primary/20" asChild>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl shadow-xl shadow-primary/20" asChild>
                 <a href={PHONE_HREF} data-cta="service-hero">Cere Ofertă: {PHONE_DISPLAY}</a>
               </Button>
             </div>

@@ -11,7 +11,7 @@
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 100%;
     --primary: 25 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 4%; /* dark on orange: 6.9:1; white was 2.9:1 */
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 100%;
     --muted: 0 0% 15%;

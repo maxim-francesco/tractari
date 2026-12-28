@@ -24,10 +24,10 @@ export default function Contact() {
           <a
             href="tel:+40742916370"
             data-cta="contact-section"
-            className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-8 md:p-10 rounded-3xl bg-primary text-white shadow-2xl shadow-primary/20 hover:bg-primary/95 hover:scale-[1.02] active:scale-[0.99] transition-all group"
+            className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-8 md:p-10 rounded-3xl bg-primary text-primary-foreground shadow-2xl shadow-primary/20 hover:bg-primary/95 hover:scale-[1.02] active:scale-[0.99] transition-all group"
           >
-            <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-              <Phone className="w-8 h-8 text-white" aria-hidden="true" />
+            <div className="w-16 h-16 rounded-2xl bg-black/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <Phone className="w-8 h-8" aria-hidden="true" />
             </div>
             <div className="text-center sm:text-left">
               <span className="inline-block text-xs font-black uppercase tracking-widest opacity-90 mb-1">
@@ -51,7 +51,7 @@ export default function Contact() {
             className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-8 md:p-10 rounded-3xl bg-[#25D366]/10 border-2 border-[#25D366]/30 hover:border-[#25D366] hover:bg-[#25D366]/20 hover:scale-[1.02] active:scale-[0.99] transition-all group"
           >
             <div className="w-16 h-16 rounded-2xl bg-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-lg shadow-[#25D366]/20">
-              <MessageCircle className="w-8 h-8 text-white" aria-hidden="true" />
+              <MessageCircle className="w-8 h-8 text-primary-foreground" aria-hidden="true" />
             </div>
             <div className="text-center sm:text-left">
               <span className="inline-block text-xs font-black uppercase tracking-widest text-[#25D366] mb-1">

@@ -53,10 +53,10 @@ export default function ContactPage() {
             <a
               href={PHONE_HREF}
               data-cta="contact-page"
-              className="p-10 rounded-[2.5rem] bg-primary text-white flex flex-col items-center text-center group hover:scale-[1.02] transition-all shadow-2xl shadow-primary/30"
+              className="p-10 rounded-[2.5rem] bg-primary text-primary-foreground flex flex-col items-center text-center group hover:scale-[1.02] transition-all shadow-2xl shadow-primary/30"
             >
-              <div className="w-20 h-20 rounded-3xl bg-white/20 flex items-center justify-center mb-6 animate-pulse-orange">
-                <Phone className="w-10 h-10 text-white" />
+              <div className="w-20 h-20 rounded-3xl bg-black/10 flex items-center justify-center mb-6 animate-pulse-orange">
+                <Phone className="w-10 h-10" />
               </div>
               <span className="text-sm font-black uppercase tracking-widest mb-2 opacity-90">Sună Acum</span>
               <span className="text-2xl md:text-3xl font-black mb-2 tracking-tighter">{PHONE_DISPLAY}</span>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                 Sunați și spuneți-ne unde sunteți, ce vehicul aveți și unde trebuie dus. Vă spunem prețul și timpul estimat înainte de plecare.
               </p>
               <div className="space-y-4">
-                <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-black h-16 rounded-2xl text-xl shadow-xl shadow-primary/30" asChild>
+                <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-16 rounded-2xl text-xl shadow-xl shadow-primary/30" asChild>
                   <a href={PHONE_HREF} data-cta="contact-page-bottom">
                     <Phone className="w-6 h-6 mr-3" />
                     {PHONE_DISPLAY}
