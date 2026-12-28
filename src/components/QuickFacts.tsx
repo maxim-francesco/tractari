@@ -32,7 +32,15 @@ export default function QuickFacts({ title = 'Tractare auto Sibiu' }: { title?: 
           </div>
           <div>
             <dt className={label}>Vehicule</dt>
-            <dd className={value}>Autoturisme și dube, pe platformă</dd>
+            <dd className={value}>Autoturisme și dube, fără dube mari încărcate</dd>
+          </div>
+          <div>
+            <dt className={label}>Echipare</dt>
+            <dd className={value}>Troliu și cărucior pentru roți blocate sau rupte</dd>
+          </div>
+          <div>
+            <dt className={label}>Factură</dt>
+            <dd className={value}>Da, emitem factură</dd>
           </div>
           <div>
             <dt className={label}>Zonă</dt>

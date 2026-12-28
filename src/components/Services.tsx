@@ -13,7 +13,7 @@ const services = [
   {
     id: 'platforma',
     title: 'Platformă Auto',
-    description: 'Platformă pentru autoturisme și dube, inclusiv mașini care nu pornesc. Camioane și utilaje nu tractăm.',
+    description: 'Platformă pentru autoturisme și dube, cu troliu și cărucior pentru roți blocate sau rupte. Camioane și utilaje nu tractăm.',
     icon: Truck,
     href: '/platforma-auto-sibiu'
   },

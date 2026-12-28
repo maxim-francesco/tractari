@@ -1,4 +1,4 @@
-import { ARRIVAL_ANSWER, PRICE_ANSWER } from './site';
+import { ARRIVAL_ANSWER, BLOCKED_WHEELS_ANSWER, INVOICE_ANSWER, PRICE_ANSWER, REPAIR_ANSWER, VEHICLES_ANSWER } from './site';
 
 // Shared FAQ: rendered on /intrebari-frecvente, in its FAQPage JSON-LD and in /llms.txt.
 // TODO(confirmare operator): răspunsurile despre vehicule și servicii la fața locului.
@@ -16,12 +16,20 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
     a: "Da, serviciul nostru de tractări auto Sibiu este complet non-stop. Suntem disponibili 24 de ore din 24, 7 zile din 7, inclusiv în zilele de sâmbătă, duminică și în toate sărbătorile legale. Defecțiunile auto nu aleg momentul, așa că nici noi nu avem program de pauză."
   },
   {
-    q: "Puteți tracta mașini accidentate sau fără roți?",
-    a: "Spuneți-ne la telefon ce s-a întâmplat: roți blocate, direcție blocată, avarii după accident. Vă confirmăm pe loc dacă putem prelua vehiculul și cum."
+    q: "Puteți tracta o mașină cu roțile blocate sau rupte?",
+    a: BLOCKED_WHEELS_ANSWER
   },
   {
     q: "Ce vehicule tractați?",
-    a: "Tractăm doar autoturisme și dube; camioane, autocare sau utilaje nu tractăm. Spuneți-ne marca și modelul, iar noi vă confirmăm la telefon cum încărcăm vehiculul."
+    a: VEHICLES_ANSWER
+  },
+  {
+    q: "Primesc factură?",
+    a: INVOICE_ANSWER
+  },
+  {
+    q: "Poate fi reparată mașina în aceeași zi?",
+    a: REPAIR_ANSWER
   },
   {
     q: "Ce fac dacă am rămas fără baterie sau am pană de cauciuc?",

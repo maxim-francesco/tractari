@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Truck, Globe, Shield, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import FaqList from '@/components/FaqList';
-import { JsonLd, PHONE_DISPLAY, PHONE_HREF, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
+import { JsonLd, PHONE_DISPLAY, PHONE_HREF, VEHICLES_ANSWER, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
 
 const PATH = '/transport-auto-sibiu';
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
 const faqItems = [
   {
     q: 'Ce vehicule transportați pe platformă?',
-    a: 'Doar autoturisme și dube. Camioane, autocare sau utilaje nu transportăm. Spuneți-ne marca și modelul, iar noi vă confirmăm la telefon dacă vehiculul poate fi încărcat.',
+    a: VEHICLES_ANSWER,
   },
   {
     q: 'Transportați și mașini care nu pornesc sau nu rulează?',

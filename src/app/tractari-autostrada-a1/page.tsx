@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
 import {
-  ARRIVAL_ANSWER, ARRIVAL_MINUTES, BASE_LOCALITY, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON,
+  ARRIVAL_ANSWER, ARRIVAL_MINUTES, BASE_LOCALITY, REPAIR_ANSWER, VEHICLES_ANSWER, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON,
   breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd,
 } from '@/lib/site';
 
@@ -26,8 +26,9 @@ const faqItems = [
   { q: 'Cât costă o tractare auto pe A1?', a: PRICE_ANSWER },
   {
     q: 'Tractați și dube pe autostradă?',
-    a: 'Da, tractăm autoturisme și dube. Camioane, autocare sau utilaje nu tractăm. Spuneți-ne marca și modelul, ca să vă confirmăm cum încărcăm vehiculul.',
+    a: VEHICLES_ANSWER,
   },
+  { q: 'Sunt în drum spre altă localitate. Poate fi reparată mașina în aceeași zi?', a: REPAIR_ANSWER },
   {
     q: 'Ce vă spun când sun de pe autostradă?',
     a: 'Sensul de mers (spre Sebeș și Deva sau spre Boița), kilometrul sau cel mai apropiat reper (ieșire, nod rutier, parcare), marca și modelul mașinii și ce s-a întâmplat: nu pornește, pană, accident.',

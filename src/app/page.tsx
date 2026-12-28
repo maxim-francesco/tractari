@@ -12,7 +12,7 @@ import { MapPin, Shield, HelpCircle, Truck } from 'lucide-react';
 import Link from 'next/link';
 import QuickFacts from '@/components/QuickFacts';
 import PlatformPhotos from '@/components/PlatformPhotos';
-import {
+import { BLOCKED_WHEELS_ANSWER, INVOICE_ANSWER, REPAIR_ANSWER, VEHICLES_ANSWER,
   AREA_SERVED, ARRIVAL_ANSWER, CUI, JsonLd, LEGAL_NAME, PHONE_DISPLAY, PRICE_ANSWER, faqJsonLd, pageMetadata,
 } from '@/lib/site';
 
@@ -40,12 +40,20 @@ const faqItems = [
     a: "Da, preluăm apeluri non-stop, inclusiv în weekend și de sărbători."
   },
   {
-    q: "Puteți tracta mașini accidentate sau fără roți?",
-    a: "Spuneți-ne la telefon ce s-a întâmplat (roți blocate, direcție blocată, avarii după accident). Vă confirmăm pe loc dacă putem prelua vehiculul și cum."
+    q: "Puteți tracta o mașină cu roțile blocate sau rupte?",
+    a: BLOCKED_WHEELS_ANSWER
   },
   {
     q: "Ce vehicule tractați?",
-    a: "Tractăm doar autoturisme și dube; camioane, autocare sau utilaje nu tractăm. Spuneți-ne marca și modelul, iar noi vă confirmăm la telefon cum încărcăm vehiculul."
+    a: VEHICLES_ANSWER
+  },
+  {
+    q: "Primesc factură?",
+    a: INVOICE_ANSWER
+  },
+  {
+    q: "Poate fi reparată mașina în aceeași zi?",
+    a: REPAIR_ANSWER
   },
   {
     q: "Ce fac dacă am rămas fără baterie sau am pană de cauciuc?",

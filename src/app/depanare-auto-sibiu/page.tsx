@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Zap, Battery, Settings, Fuel, Phone, HelpCircle } from 'lucide-react';
 import FaqList from '@/components/FaqList';
 import Link from 'next/link';
-import { JsonLd, PHONE_DISPLAY, PHONE_HREF, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
+import { JsonLd, PHONE_DISPLAY, REPAIR_ANSWER, PHONE_HREF, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
 
 const PATH = '/depanare-auto-sibiu';
 
@@ -22,7 +22,7 @@ export default function DepanareAutoPage() {
     { q: "Ce fac dacă am alimentat cu combustibil greșit?", a: "Nu porniți motorul și nu puneți contactul. Sunați-ne: vă spunem dacă mașina trebuie tractată la service sau ce alte variante există în situația dumneavoastră." },
     { q: "Puteți porni o mașină cu bateria descărcată?", a: "În multe cazuri, da. Sunați și spuneți-ne unde vă aflați și ce mașină aveți; vă confirmăm dacă venim pentru pornire sau e nevoie de tractare." },
     { q: "Interveniți și pe autostradă (A1)?", a: "Da, în zona Sibiu. Pe autostradă, pentru siguranță, de cele mai multe ori mașina este încărcată pe platformă și dusă într-un loc sigur sau la service." },
-    { q: "Ce se întâmplă dacă mașina nu poate fi reparată pe loc?", a: "O tractăm la service, acasă sau la adresa dorită. Prețul vi-l spunem înainte de încărcare." }
+    { q: "Ce se întâmplă dacă mașina nu poate fi reparată pe loc?", a: REPAIR_ANSWER }
   ];
 
   return (

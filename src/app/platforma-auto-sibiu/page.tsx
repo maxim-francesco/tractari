@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
 import {
-  ARRIVAL_ANSWER, ARRIVAL_MINUTES, BASE_LOCALITY, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON,
+  ARRIVAL_ANSWER, ARRIVAL_MINUTES, BASE_LOCALITY, BLOCKED_WHEELS_ANSWER, INVOICE_ANSWER, VEHICLES_ANSWER, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON,
   breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd,
 } from '@/lib/site';
 
@@ -18,21 +18,21 @@ const PATH = '/platforma-auto-sibiu';
 export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: 'Platformă Auto Sibiu Non-Stop | De la 150 lei',
-  description: `Platformă auto în Sibiu pentru autoturisme și dube, zi și noapte. Încărcăm și mașini care nu pornesc. De la 150 lei. Sunați: 0742 916 370`,
+  description: `Platformă auto în Sibiu cu troliu, zi și noapte, pentru autoturisme și dube. Încărcăm și mașini cu roțile blocate. De la 150 lei. Sunați: 0742 916 370`,
 });
 
-// Vehicule: doar autoturisme și dube (confirmat 28.10.2026).
 const faqItems = [
   { q: 'Cât costă o platformă auto în Sibiu?', a: PRICE_ANSWER },
   { q: 'În cât timp ajunge platforma?', a: ARRIVAL_ANSWER },
   {
     q: 'Ce mașini încap pe platformă?',
-    a: 'Autoturisme și dube. Camioane, autocare sau utilaje nu transportăm. Spuneți-ne marca și modelul la telefon și vă confirmăm dacă vehiculul poate fi încărcat.',
+    a: VEHICLES_ANSWER,
   },
   {
-    q: 'Puteți încărca o mașină care nu pornește sau are roțile blocate?',
-    a: 'Da. Mașina se încarcă întreagă pe platformă, așa că nu trebuie să pornească. Spuneți-ne dinainte dacă roțile se învârt și dacă direcția este liberă, ca să știm cum o preluăm.',
+    q: 'Puteți încărca o mașină care nu pornește sau are roțile blocate ori rupte?',
+    a: BLOCKED_WHEELS_ANSWER,
   },
+  { q: 'Primesc factură?', a: INVOICE_ANSWER },
   {
     q: 'Pot chema platforma pentru altă zi, nu de urgență?',
     a: 'Da. Pentru un drum la service, la RAR sau pentru o mașină cumpărată din alt oraș stabilim la telefon ziua, ora și prețul.',
@@ -58,7 +58,7 @@ export default function PlatformaAutoPage() {
             </h1>
             <p className="text-xl text-white/85 mb-8 leading-relaxed">
               Aveți nevoie de o platformă în Sibiu? Pleacă din {BASE_LOCALITY} și ajunge de obicei în {ARRIVAL_MINUTES} de minute în oraș și până la A1.
-              Transportăm autoturisme și dube, inclusiv mașini care nu mai pornesc.
+              Transportăm autoturisme și dube. Avem troliu și cărucior pentru mașini cu roțile blocate sau rupte.
             </p>
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-auto min-h-14 py-3 whitespace-normal max-w-full px-6 sm:px-8 rounded-xl text-lg shadow-xl" asChild>
               <a href={PHONE_HREF} data-cta="service-hero">
@@ -80,7 +80,7 @@ export default function PlatformaAutoPage() {
             <p className="mb-4">Pe platformă, mașina stă cu toate roțile sus și nu mai rulează pe drum. Este soluția potrivită când:</p>
             <ul className="list-disc pl-5 space-y-2">
               <li>mașina nu mai pornește sau s-a oprit în mers;</li>
-              <li>roțile ori direcția sunt blocate;</li>
+              <li>roțile sunt blocate sau rupte: o tragem cu troliul și folosim căruciorul pentru roți;</li>
               <li>a fost avariată într-un accident și nu mai poate rula în siguranță;</li>
               <li>nu are voie să circule: este neînmatriculată sau are inspecția tehnică expirată;</li>
               <li>ați alimentat greșit și motorul nu trebuie pornit.</li>
@@ -91,7 +91,7 @@ export default function PlatformaAutoPage() {
             <h2 className={h2}>Ce să ne spuneți la telefon</h2>
             <ol className="list-decimal pl-5 space-y-2">
               <li>Unde este mașina și unde trebuie dusă.</li>
-              <li>Marca și modelul și dacă este autoturism sau dubă.</li>
+              <li>Marca și modelul și, dacă este dubă, cât de mare e și dacă e încărcată.</li>
               <li>Dacă roțile se învârt și dacă volanul se poate roti.</li>
               <li>Dacă locul este greu accesibil: parcare subterană, curte îngustă, șanț.</li>
             </ol>

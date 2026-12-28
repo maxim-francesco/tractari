@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Phone, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import {
-  ARRIVAL_ANSWER, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON, breadcrumbJsonLd, faqJsonLd,
+  ARRIVAL_ANSWER, BLOCKED_WHEELS_ANSWER, INVOICE_ANSWER, REPAIR_ANSWER, VEHICLES_ANSWER, JsonLd, PHONE_DISPLAY, PHONE_HREF, PRICE_ANSWER, PRICE_FROM_RON, breadcrumbJsonLd, faqJsonLd,
   pageMetadata, serviceJsonLd,
 } from '@/lib/site';
 
@@ -34,7 +34,19 @@ const faqItems = [
   },
   {
     q: "Ce vehicule tractați?",
-    a: "Tractăm doar autoturisme și dube; camioane, autocare sau utilaje nu tractăm. Spuneți-ne marca și modelul, iar noi vă confirmăm la telefon cum încărcăm vehiculul."
+    a: VEHICLES_ANSWER
+  },
+  {
+    q: "Puteți tracta o mașină cu roțile blocate sau rupte?",
+    a: BLOCKED_WHEELS_ANSWER
+  },
+  {
+    q: "Primesc factură?",
+    a: INVOICE_ANSWER
+  },
+  {
+    q: "Poate fi reparată mașina în aceeași zi?",
+    a: REPAIR_ANSWER
   },
   {
     q: "Interveniți pe autostrada A1?",

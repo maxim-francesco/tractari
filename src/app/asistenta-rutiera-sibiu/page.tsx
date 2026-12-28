@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ShieldCheck, Clock, Check } from 'lucide-react';
 import Link from 'next/link';
 import FaqList from '@/components/FaqList';
-import { JsonLd, PHONE_DISPLAY, PHONE_HREF, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
+import { JsonLd, PHONE_DISPLAY, PHONE_HREF, REPAIR_ANSWER, VEHICLES_ANSWER, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from '@/lib/site';
 
 const PATH = '/asistenta-rutiera-sibiu';
 
@@ -40,8 +40,9 @@ const faqItems = [
   },
   {
     q: 'Ce vehicule preluați?',
-    a: 'Doar autoturisme și dube. Camioane, autocare sau utilaje nu tractăm.',
+    a: VEHICLES_ANSWER,
   },
+  { q: 'Poate fi reparată mașina în aceeași zi?', a: REPAIR_ANSWER },
 ];
 
 export default function AsistentaRutieraPage() {
@@ -121,6 +122,17 @@ export default function AsistentaRutieraPage() {
             <p className="mt-5">
               Ați alimentat greșit? Vedeți și <Link href="/blog/alimentare-gresita-ce-sa-faci" className="text-primary font-bold">ce faceți după o alimentare greșită</Link>.
             </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto mb-20 text-muted-foreground text-lg leading-relaxed">
+            <h2 className="text-3xl font-bold mb-5 text-white uppercase font-headline">Din pană la service, în aceeași zi</h2>
+            <p className="mb-4">{REPAIR_ANSWER}</p>
+            <ol className="list-decimal pl-5 space-y-3">
+              <li>Ne sunați și ne spuneți ce s-a întâmplat.</li>
+              <li>Ducem mașina la service pe platformă, chiar dacă are roțile blocate sau rupte: avem troliu și cărucior.</li>
+              <li>Service-ul vă spune dacă se poate repara în aceeași zi.</li>
+            </ol>
+            <p className="mt-5">Aveți deja un service? O ducem acolo.</p>
           </div>
 
           <div className="max-w-3xl mx-auto mb-20 text-muted-foreground text-lg leading-relaxed">
