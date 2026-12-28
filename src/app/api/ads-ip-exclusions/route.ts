@@ -20,7 +20,7 @@ const VPN_DAYS = 7;
 const SHARED_DAYS = 1;
 const MAX_LOOKUPS = 80;
 // Fixed lines the repeat clicker used in November and December 2026, excluded on request.
-const PINNED_UNTIL = '2027-01-04T00:00:00+02:00';
+const PINNED_UNTIL = '2027-02-04T00:00:00+02:00';
 const PINNED: Record<string, string> = {
   '82.76.245.205': PINNED_UNTIL,
   '82.76.153.146': PINNED_UNTIL,
