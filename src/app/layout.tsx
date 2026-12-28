@@ -51,8 +51,7 @@ export const metadata: Metadata = {
   },
 };
 
-// gtag.js is in the raw HTML (Google Ads website-call verification needs that) for
-// production builds, but not for Vercel preview deployments.
+// gtag.js loads for production builds, but not for Vercel preview deployments.
 const loadGoogleTag = process.env.VERCEL_ENV
   ? process.env.VERCEL_ENV === 'production'
   : process.env.NODE_ENV === 'production';
@@ -98,6 +97,30 @@ if (location.hostname === '${SITE_HOST}') {
     if (aiRef) gtag('event', 'ai_referral', { ai_source: aiRef.toLowerCase() });
   } catch (e) {}
 }
+`;
+
+// gtag.js (~200 KB) competes with the first paint on phones. Visitors who already accepted
+// cookies get it at once (the forwarding number and conversions need it); for everyone else
+// it waits for the first interaction or 2 s after load. gtag() calls queue in dataLayer
+// until then, so no event is lost while the page stays open.
+const googleTagLoader = `
+(function () {
+  var loaded = false;
+  var events = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    events.forEach(function (name) { window.removeEventListener(name, load, true); });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+    document.head.appendChild(script);
+  }
+  if (/(?:^|; )${CONSENT_COOKIE}=granted/.test(document.cookie)) { load(); return; }
+  events.forEach(function (name) { window.addEventListener(name, load, { capture: true, passive: true }); });
+  function afterLoad() { setTimeout(load, 2000); }
+  if (document.readyState === 'complete') afterLoad(); else window.addEventListener('load', afterLoad);
+})();
 `;
 
 // Operatorul a confirmat pe 29.11.2026 punctul de plecare (Rășinari), prețul de pornire
@@ -180,9 +203,7 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#FF6B00" />
         <script dangerouslySetInnerHTML={{ __html: googleTagBootstrap }} />
-        {loadGoogleTag && (
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
-        )}
+        {loadGoogleTag && <script dangerouslySetInnerHTML={{ __html: googleTagLoader }} />}
         <JsonLd data={siteGraph} />
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
