@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
 import { MapPin, Shield, HelpCircle, Truck } from 'lucide-react';
+import Link from 'next/link';
 import QuickFacts from '@/components/QuickFacts';
 import PlatformPhotos from '@/components/PlatformPhotos';
 import {
@@ -80,6 +81,11 @@ export default function Home() {
               </h2>
               <p className="text-white/90 text-xl max-w-3xl mx-auto font-medium">
                 Tractări Sibiu și asistență rutieră în tot județul, pe Autostrada A1 în zona Sibiu și pe Valea Oltului (DN7) până la Râmnicu Vâlcea, inclusiv în localitățile de mai jos. Pentru alte localități, sunați și vă spunem dacă putem ajunge și în cât timp.
+              </p>
+              <p className="mt-6 text-lg font-bold">
+                <Link href="/tractari-autostrada-a1" className="text-primary underline underline-offset-4">Tractări auto pe Autostrada A1</Link>
+                <span className="text-white/50" aria-hidden="true"> · </span>
+                <Link href="/platforma-auto-sibiu" className="text-primary underline underline-offset-4">Platformă auto Sibiu</Link>
               </p>
             </div>
             

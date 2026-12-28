@@ -1,15 +1,15 @@
-import { AREA_SUMMARY, ARRIVAL_MINUTES, BASE_LOCALITY, BASE_STREET, PHONE_DISPLAY, PHONE_HREF, PRICE_FROM_RON } from '@/lib/site';
+import { AREA_SUMMARY, ARRIVAL_MINUTES, BASE_LOCALITY, BASE_STREET, GOOGLE_MAPS_URL, PHONE_DISPLAY, PHONE_HREF, PRICE_FROM_RON } from '@/lib/site';
 
 // The facts a driver (and an AI answer) needs first, as plain text: phone, where the
 // platform leaves from, usual arrival time, starting price. Values confirmed by the operator.
-export default function QuickFacts() {
+export default function QuickFacts({ title = 'Tractare auto Sibiu' }: { title?: string }) {
   const label = 'text-sm font-bold uppercase tracking-wider text-white/70';
   const value = 'mt-1 text-lg font-bold text-white';
   return (
     <section className="py-12 bg-background border-b border-border" aria-labelledby="quick-facts-title">
       <div className="max-w-4xl mx-auto px-4">
         <h2 id="quick-facts-title" className="text-2xl md:text-3xl font-black uppercase font-headline tracking-tight text-white mb-6">
-          Tractare auto Sibiu, <span className="text-primary">pe scurt</span>
+          {title}, <span className="text-primary">pe scurt</span>
         </h2>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5">
           <div>
@@ -37,6 +37,12 @@ export default function QuickFacts() {
           <div>
             <dt className={label}>Zonă</dt>
             <dd className={value}>{AREA_SUMMARY}</dd>
+          </div>
+          <div>
+            <dt className={label}>Recenzii</dt>
+            <dd className={value}>
+              <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" className="text-primary underline">Profilul nostru pe Google</a>
+            </dd>
           </div>
         </dl>
       </div>

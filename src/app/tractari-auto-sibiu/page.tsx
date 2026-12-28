@@ -17,7 +17,7 @@ const PATH = '/tractari-auto-sibiu';
 
 export const metadata: Metadata = pageMetadata({
   path: PATH,
-  title: 'Tractări Sibiu, Platformă Auto Sibiu | Autostrada A1',
+  title: 'Tractări Sibiu Non-Stop | Tractare Auto de la 150 lei',
   description: `Tractări Sibiu non-stop cu platformă auto, în Sibiu, pe Autostrada A1 și pe Valea Oltului. De la 150 lei, sosire de obicei în 20–30 de minute.`,
 });
 
@@ -125,7 +125,7 @@ export default function TractariAutoPage() {
             <p>
               Tractarea se face pe platformă: mașina este încărcată complet, nu remorcată pe roți. Așa pot fi transportate și mașini care nu mai pornesc,
               au roțile sau direcția blocate ori au fost avariate într-un accident. Spuneți-ne la telefon marca, modelul și starea mașinii, ca să vă confirmăm
-              cum o preluăm.
+              cum o preluăm. Detalii: <Link href="/platforma-auto-sibiu" className="text-primary font-bold">platformă auto Sibiu</Link>.
             </p>
           </div>
           <div>

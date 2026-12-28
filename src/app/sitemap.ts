@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/tractari-auto-sibiu',
     '/tractari-autostrada-a1',
+    '/platforma-auto-sibiu',
     '/transport-auto-sibiu',
     '/depanare-auto-sibiu',
     '/asistenta-rutiera-sibiu',

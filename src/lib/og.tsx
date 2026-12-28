@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import LogoMark from '@/components/LogoMark';
 import { blogPosts } from '@/lib/blog-data';
 import { PHONE_DISPLAY, SITE_HOST } from '@/lib/site';
 
@@ -12,6 +13,7 @@ export const OG_PAGES: Record<string, { kicker: string; title: string }> = {
   home: { kicker: 'Non-stop · Sibiu și Autostrada A1', title: 'Tractări auto Sibiu' },
   'tractari-auto-sibiu': { kicker: 'Platformă auto · Autostrada A1', title: 'Tractări auto Sibiu cu platformă' },
   'tractari-autostrada-a1': { kicker: 'Non-stop · Platformă auto', title: 'Tractări pe Autostrada A1, zona Sibiu' },
+  'platforma-auto-sibiu': { kicker: 'Non-stop · Autoturisme și dube', title: 'Platformă auto Sibiu' },
   'asistenta-rutiera-sibiu': { kicker: 'Non-stop · Sibiu și A1', title: 'Asistență rutieră Sibiu' },
   'depanare-auto-sibiu': { kicker: 'Baterie · Roată · Alimentare greșită', title: 'Depanare auto Sibiu' },
   'transport-auto-sibiu': { kicker: 'Programat · Service · RAR', title: 'Transport auto pe platformă din Sibiu' },
@@ -52,13 +54,8 @@ export async function renderOgImage(key: string) {
         <div style={{ width: 18, height: '100%', background: '#FF6B00' }} />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <div
-              style={{
-                width: 72, height: 72, borderRadius: 18, background: '#FF6B00', display: 'flex',
-                alignItems: 'center', justifyContent: 'center', fontSize: 48, fontFamily: 'InterBold', fontWeight: 800, marginRight: 24,
-              }}
-            >
-              T
+            <div style={{ display: 'flex', marginRight: 24 }}>
+              <LogoMark size={84} />
             </div>
             <div style={{ fontSize: 34, fontFamily: 'InterBold', fontWeight: 800, color: '#FF6B00', letterSpacing: 1 }}>RDL TRACTĂRI AUTO SIBIU</div>
           </div>

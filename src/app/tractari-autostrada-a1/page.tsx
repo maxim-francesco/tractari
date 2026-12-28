@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import FaqList from '@/components/FaqList';
 import QuickFacts from '@/components/QuickFacts';
+import PlatformPhotos from '@/components/PlatformPhotos';
 import { Button } from '@/components/ui/button';
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
@@ -65,7 +66,7 @@ export default function TractariA1Page() {
         </div>
       </section>
 
-      <QuickFacts />
+      <QuickFacts title="Tractări auto pe A1" />
 
       <section className="py-20">
         <div className="max-w-3xl mx-auto px-4 space-y-12 text-white/85 text-lg leading-relaxed">
@@ -118,12 +119,15 @@ export default function TractariA1Page() {
             <p className="font-bold uppercase tracking-widest text-sm text-white/70">Alte servicii:</p>
             <div className="flex flex-wrap justify-center gap-8">
               <Link href="/tractari-auto-sibiu" className="text-primary font-bold hover:underline">Tractări auto Sibiu</Link>
+              <Link href="/platforma-auto-sibiu" className="text-primary font-bold hover:underline">Platformă auto Sibiu</Link>
               <Link href="/asistenta-rutiera-sibiu" className="text-primary font-bold hover:underline">Asistență rutieră</Link>
               <Link href="/depanare-auto-sibiu" className="text-primary font-bold hover:underline">Depanare auto</Link>
             </div>
           </div>
         </div>
       </section>
+
+      <PlatformPhotos />
 
       <Footer />
       <StickyCTA />

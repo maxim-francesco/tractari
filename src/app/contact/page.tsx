@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
+import QuickFacts from '@/components/QuickFacts';
 import { Button } from '@/components/ui/button';
 import { Phone, Clock, MapPin, Truck, Shield, CheckCircle2, MessageCircle } from 'lucide-react';
 import {
@@ -90,6 +91,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <QuickFacts />
 
       {/* Google Maps Section */}
       <section className="py-24 bg-background border-t border-border">

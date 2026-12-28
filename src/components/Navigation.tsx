@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import LogoMark from '@/components/LogoMark';
 import { cn } from '@/lib/utils';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/site';
 
@@ -24,9 +25,7 @@ export default function Navigation() {
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border" aria-label="Navigare principală">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform duration-300">
-            <span className="text-white font-bold text-xl" aria-hidden="true">T</span>
-          </div>
+          <LogoMark className="w-11 h-11 shrink-0" />
           <div className="flex flex-col leading-tight">
             <span className="text-primary font-bold tracking-tight text-lg uppercase">RDL TRACTĂRI</span>
             <span className="text-white/80 text-[10px] font-bold uppercase tracking-widest">Auto Sibiu · Non-stop</span>

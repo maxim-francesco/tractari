@@ -11,11 +11,11 @@ const services = [
     href: '/tractari-auto-sibiu'
   },
   {
-    id: 'dube',
-    title: 'Tractări Dube',
-    description: 'Tractăm și dube, pe lângă autoturisme. Camioane și utilaje nu tractăm.',
+    id: 'platforma',
+    title: 'Platformă Auto',
+    description: 'Platformă pentru autoturisme și dube, inclusiv mașini care nu pornesc. Camioane și utilaje nu tractăm.',
     icon: Truck,
-    href: '/tractari-auto-sibiu'
+    href: '/platforma-auto-sibiu'
   },
   {
     id: 'transport',

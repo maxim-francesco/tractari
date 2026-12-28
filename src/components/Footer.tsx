@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import LogoMark from '@/components/LogoMark';
 import { CookieSettingsButton } from '@/components/ConsentBanner';
 import { CUI, LEGAL_NAME, PHONE_DISPLAY, PHONE_HREF, REG_COM, WHATSAPP_URL } from '@/lib/site';
 
@@ -14,9 +15,7 @@ export default function Footer() {
           {/* Column 1 - Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-6 group">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform">
-                <span className="text-white font-bold text-xl uppercase" aria-hidden="true">T</span>
-              </div>
+              <LogoMark className="w-12 h-12 shrink-0" />
               <span className="text-primary font-bold tracking-tight text-xl uppercase">RDL TRACTĂRI AUTO SIBIU</span>
             </Link>
             <p className="text-muted-foreground leading-relaxed mb-8 font-medium">
@@ -40,6 +39,7 @@ export default function Footer() {
             <ul className="space-y-4 font-bold uppercase tracking-wider text-xs text-muted-foreground">
               <li><Link href="/tractari-auto-sibiu" className="hover:text-primary transition-colors">Tractări auto Sibiu</Link></li>
               <li><Link href="/tractari-autostrada-a1" className="hover:text-primary transition-colors">Tractări Autostrada A1</Link></li>
+              <li><Link href="/platforma-auto-sibiu" className="hover:text-primary transition-colors">Platformă auto Sibiu</Link></li>
               <li><Link href="/asistenta-rutiera-sibiu" className="hover:text-primary transition-colors">Asistență rutieră Sibiu</Link></li>
               <li><Link href="/depanare-auto-sibiu" className="hover:text-primary transition-colors">Depanare auto Sibiu</Link></li>
               <li><Link href="/transport-auto-sibiu" className="hover:text-primary transition-colors">Transport auto pe platformă</Link></li>

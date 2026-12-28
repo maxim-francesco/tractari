@@ -37,6 +37,7 @@ export const ARRIVAL_ANSWER = `De obicei ajungem în ${ARRIVAL_MINUTES} de minut
 export const SERVICE_PATHS = [
   '/tractari-auto-sibiu',
   '/tractari-autostrada-a1',
+  '/platforma-auto-sibiu',
   '/asistenta-rutiera-sibiu',
   '/depanare-auto-sibiu',
   '/transport-auto-sibiu',

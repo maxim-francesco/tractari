@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
+import QuickFacts from '@/components/QuickFacts';
 import { Button } from '@/components/ui/button';
 import { ShieldCheck, Clock, Check } from 'lucide-react';
 import Link from 'next/link';
@@ -81,6 +82,8 @@ export default function AsistentaRutieraPage() {
           </div>
         </div>
       </section>
+
+      <QuickFacts />
 
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4">
